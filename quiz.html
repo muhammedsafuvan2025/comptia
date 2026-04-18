@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CompTIA A+ 220-1202 V15 &mdash; Quiz Mode</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-badge">220-1202 V15</div>
+    <div class="sb-title">CompTIA A+<br>Core 2</div>
+    <div class="sb-sub">Study System &bull; 2025</div>
+  </div>
+  <div class="sb-lbl">Study</div>
+  <a class="ni" id="nav-home" href="index.html"><span class="ic">&#8962;</span>Dashboard</a>
+  <a class="ni" id="nav-fc" href="flashcards.html"><span class="ic">&#9672;</span>Flashcards</a>
+  <a class="ni" id="nav-qz" href="quiz.html"><span class="ic">&#9675;</span>Quiz Mode</a>
+  <a class="ni" id="nav-ref" href="reference.html"><span class="ic">&#8801;</span>Reference</a>
+  <a class="ni" id="nav-cli" href="cli.html"><span class="ic">&gt;_</span>CLI Commands</a>
+  <a class="ni" id="nav-mal" href="malware.html"><span class="ic">&#9763;</span>Malware Removal</a>
+  <a class="ni" id="nav-ports" href="ports.html"><span class="ic">#</span>Ports Drill</a>
+  <a class="ni" id="nav-cs" href="cheatsheet.html"><span class="ic">&#9733;</span>Cheat Sheet</a>
+  <a class="ni" id="nav-prog" href="progress.html"><span class="ic">&#9678;</span>Progress</a>
+  <a class="ni" id="nav-deep" href="deep-dive.html"><span class="ic">&#9635;</span>Objectives Deep Dive</a>
+  <div class="sb-lbl">Domains</div>
+  <a class="ni" href="flashcards.html?domain=d1" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D1 &bull; Operating Systems</a>
+  <a class="ni" href="flashcards.html?domain=d2" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D2 &bull; Security</a>
+  <a class="ni" href="flashcards.html?domain=d3" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D3 &bull; Troubleshooting</a>
+  <a class="ni" href="flashcards.html?domain=d4" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D4 &bull; Ops</a>
+  <div class="sb-prog">
+    <div class="sb-prog-lbl">Overall accuracy</div>
+    <div class="sb-pbar"><div class="sb-pfill" id="sb-fill" style="width:0%"></div></div>
+    <div class="sb-pstat" id="sb-stat">0 cards studied</div>
+  </div>
+</aside>
+
+<main class="main">
+<div class="pg on" id="pg-qz">
+  <div class="ph"><div class="pt"><span class="pfx mn">&#9675;</span>Quiz Mode</div><div class="ps">Scenario-based &bull; CompTIA exam style &bull; shuffled each attempt</div></div>
+  <div class="fb-wrap" id="qz-filters"></div>
+  <div id="qz-area"></div>
+</div>
+</main>
+</div>
+<script src="script.js"></script>
+<script>updateSB();initNav();initQZ();</script>
+</body>
+</html>

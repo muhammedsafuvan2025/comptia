@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CompTIA A+ 220-1202 V15</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--bg2:#111114;--bg3:#18181c;--bg4:#1f1f24;--bd:#2a2a30;--bd2:#3a3a44;--tx:#e8e8f0;--tx2:#9090a8;--tx3:#5a5a70;--ac:#7c6aff;--ac2:#5a4ccc;--gn:#3ddc84;--gn2:#0d2218;--rd:#ff5c5c;--rd2:#220d0d;--am:#ffb347;--am2:#221600;--bl:#4fc3f7;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;min-height:100vh;}
+.mn{font-family:'JetBrains Mono',monospace;}
+/* LAYOUT */
+.shell{display:grid;grid-template-columns:224px 1fr;min-height:100vh;}
+.sb{background:var(--bg2);border-right:1px solid var(--bd);padding:1.25rem 0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;}
+.sb-logo{padding:0 1.25rem 1.1rem;border-bottom:1px solid var(--bd);margin-bottom:.9rem;}
+.sb-badge{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--ac);background:rgba(124,106,255,.12);border:1px solid rgba(124,106,255,.3);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:5px;}
+.sb-title{font-size:15px;font-weight:600;color:var(--tx);line-height:1.3;}
+.sb-sub{font-size:11px;color:var(--tx3);margin-top:2px;}
+.sb-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);padding:0 1.25rem;margin:.75rem 0 3px;}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 1.25rem;cursor:pointer;color:var(--tx2);font-size:13px;transition:all .15s;border-left:2px solid transparent;text-decoration:none;}
+.ni:hover{color:var(--tx);background:var(--bg3);}
+.ni.on{color:var(--ac);border-left-color:var(--ac);background:rgba(124,106,255,.07);font-weight:500;}
+.ni .ic{font-size:13px;width:16px;text-align:center;}
+.sb-prog{margin:auto 1.25rem 0;padding-top:1rem;border-top:1px solid var(--bd);}
+.sb-prog-lbl{font-size:11px;color:var(--tx3);margin-bottom:4px;}
+.sb-pbar{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-bottom:3px;}
+.sb-pfill{height:100%;background:var(--ac);border-radius:2px;transition:width .4s;}
+.sb-pstat{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2);}
+/* MAIN */
+.main{padding:2rem 2.5rem;}
+.pg{display:none;}.pg.on{display:block;}
+.ph{margin-bottom:1.5rem;}
+.pt{font-size:22px;font-weight:600;color:var(--tx);margin-bottom:3px;}
+.ps{font-size:12px;color:var(--tx2);}
+.pfx{font-family:'JetBrains Mono',monospace;color:var(--ac);margin-right:4px;}
+/* FILTER */
+.fb-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.1rem;}
+.fb{padding:4px 12px;border-radius:14px;border:1px solid var(--bd2);background:transparent;color:var(--tx2);font-size:12px;cursor:pointer;font-family:inherit;transition:all .12s;}
+.fb:hover{border-color:var(--ac);color:var(--tx);}
+.fb.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:500;}
+/* STATS */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:1.5rem;}
+.sc{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:.9rem;}
+.sn{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--tx);line-height:1;margin-bottom:3px;}
+.sn.ac{color:var(--ac);}.sn.gn{color:var(--gn);}.sn.am{color:var(--am);}
+.sl{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;}
+/* FLASHCARD */
+.fc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;}
+.fc-ctr{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--tx3);}
+.fc-bar-wrap{height:2px;background:var(--bg4);border-radius:1px;margin-bottom:1.1rem;overflow:hidden;}
+.fc-bar{height:100%;background:var(--ac);border-radius:1px;transition:width .3s;}
+.fc-wrap{perspective:1200px;cursor:pointer;margin-bottom:.9rem;}
+.fc-inner{position:relative;min-height:240px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.fc-inner.flip{transform:rotateY(180deg);}
+.fc-face{position:absolute;width:100%;min-height:240px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:2rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.fc-front{background:var(--bg2);border:1px solid var(--bd2);}
+.fc-back{background:var(--bg3);border:1px solid var(--ac2);transform:rotateY(180deg);}
+.fc-dtag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);background:rgba(124,106,255,.1);border:1px solid rgba(124,106,255,.2);padding:2px 9px;border-radius:4px;margin-bottom:.9rem;}
+.fc-q{font-size:17px;font-weight:500;color:var(--tx);line-height:1.5;max-width:640px;}
+.fc-a{font-size:13.5px;color:var(--tx2);line-height:1.7;max-width:650px;white-space:pre-line;}
+.fc-hint{position:absolute;bottom:.65rem;right:1.1rem;font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;}
+.btn-row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;}
+.btn{padding:8px 18px;border-radius:8px;border:1px solid var(--bd2);background:transparent;color:var(--tx);font-size:13px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500;}
+.btn:hover{background:var(--bg3);}
+.btn-ac{background:var(--ac);border-color:var(--ac);color:#fff;}.btn-ac:hover{background:var(--ac2);}
+.btn-gn{background:var(--gn2);border-color:var(--gn);color:var(--gn);}
+.btn-rd{background:var(--rd2);border-color:var(--rd);color:var(--rd);}
+.btn-gh{border-color:var(--bd);color:var(--tx2);}
+/* QUIZ */
+.qcard{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:1.6rem;margin-bottom:.9rem;}
+.qmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;}
+.qtag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);}
+.qsco{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gn);}
+.qq{font-size:16px;font-weight:500;color:var(--tx);line-height:1.55;margin-bottom:1.1rem;}
+.qopts{display:flex;flex-direction:column;gap:7px;}
+.qopt{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:13.5px;font-family:inherit;cursor:pointer;text-align:left;transition:all .15s;line-height:1.5;}
+.qopt:hover:not(:disabled){border-color:var(--ac);color:var(--tx);background:rgba(124,106,255,.06);}
+.qopt:disabled{cursor:default;}
+.qltr{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--tx3);min-width:16px;margin-top:1px;}
+.qopt.cor{background:var(--gn2);border-color:var(--gn);color:var(--gn);}.qopt.cor .qltr{color:var(--gn);}
+.qopt.wrg{background:var(--rd2);border-color:var(--rd);color:var(--rd);}.qopt.wrg .qltr{color:var(--rd);}
+.exp{background:var(--bg3);border-left:3px solid var(--ac);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:.8rem;font-size:13px;color:var(--tx2);line-height:1.7;}
+.exp strong{color:var(--ac);}
+.qnav{display:flex;justify-content:flex-end;margin-top:.8rem;}
+.res-card{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:2.5rem 2rem;text-align:center;}
+.res-pct{font-family:'JetBrains Mono',monospace;font-size:56px;font-weight:700;line-height:1;margin-bottom:6px;}
+.res-lbl{font-size:14px;color:var(--tx2);margin-bottom:1.25rem;}
+.res-grade{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:3px 13px;border-radius:4px;letter-spacing:.08em;margin-bottom:1.5rem;}
+.gp{background:var(--gn2);color:var(--gn);border:1px solid var(--gn);}
+.gf{background:var(--rd2);color:var(--rd);border:1px solid var(--rd);}
+/* REF */
+.ref-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;}
+.rcard{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden;}
+.rhead{padding:8px 14px;background:var(--bg3);border-bottom:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--tx);font-family:'JetBrains Mono',monospace;letter-spacing:.03em;}
+.rtbl{width:100%;border-collapse:collapse;}
+.rtbl tr{border-bottom:1px solid var(--bd);}
+.rtbl tr:last-child{border-bottom:none;}
+.rtbl td{padding:7px 14px;font-size:12.5px;vertical-align:top;line-height:1.5;}
+.rtbl td:first-child{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ac);white-space:nowrap;width:36%;padding-right:6px;}
+.rtbl td:last-child{color:var(--tx2);}
+.rtbl tr:hover td{background:var(--bg3);}
+/* CLI */
+.cli-tb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+.cli-srch{flex:1;min-width:180px;padding:7px 11px;background:var(--bg2);border:1px solid var(--bd2);border-radius:8px;color:var(--tx);font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;}
+.cli-srch:focus{border-color:var(--ac);}
+.cli-srch::placeholder{color:var(--tx3);}
+.cli-cnt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3);white-space:nowrap;}
+.cli-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden;}
+.ctbl{width:100%;border-collapse:collapse;table-layout:fixed;}
+.ctbl thead tr{background:var(--bg3);border-bottom:2px solid var(--bd2);}
+.ctbl th{padding:7px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);text-align:left;}
+.ctbl th:nth-child(1){width:13%;}
+.ctbl th:nth-child(2){width:8%;}
+.ctbl th:nth-child(3){width:32%;}
+.ctbl th:nth-child(4){width:28%;}
+.ctbl th:nth-child(5){width:19%;}
+.ctbl tbody tr{border-bottom:1px solid var(--bd);transition:background .1s;}
+.ctbl tbody tr:last-child{border-bottom:none;}
+.ctbl tbody tr:hover{background:var(--bg3);}
+.ctbl tbody tr.hid{display:none;}
+.ctbl td{padding:7px 12px;vertical-align:top;word-break:break-word;}
+.tc{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--gn);}
+.ts{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--bl);line-height:1.55;}
+.tw{font-size:12px;color:var(--tx);line-height:1.5;}
+.tn{font-size:11px;color:var(--tx3);line-height:1.45;}
+.tn.w{color:var(--rd);}.tn.t{color:var(--am);}
+.cbadge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:3px;text-transform:uppercase;}
+.cb-cmd{background:rgba(79,195,247,.12);color:var(--bl);border:1px solid rgba(79,195,247,.2);}
+.cb-sh{background:rgba(255,179,71,.12);color:var(--am);border:1px solid rgba(255,179,71,.2);}
+.csr td{background:var(--bg4)!important;padding:4px 12px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);border-bottom:1px solid var(--bd2);}
+/* MALWARE */
+.step{display:flex;gap:0;margin-bottom:9px;}
+.stepn-wrap{display:flex;flex-direction:column;align-items:center;min-width:42px;padding-top:2px;}
+.stepn{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;z-index:1;flex-shrink:0;border:2px solid;}
+.stepb{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:.8rem 1rem;flex:1;}
+.step-t{font-size:14px;font-weight:600;color:var(--tx);margin-bottom:4px;}
+.step-d{font-size:12.5px;color:var(--tx2);line-height:1.65;margin-bottom:6px;}
+.step-c{list-style:none;margin-top:6px;}
+.step-c li{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gn);background:var(--bg4);border:1px solid var(--bd);border-radius:5px;padding:4px 9px;margin-bottom:4px;display:block;}
+.step-tip{font-size:12px;color:var(--ac);background:rgba(124,106,255,.08);border:1px solid rgba(124,106,255,.2);border-radius:6px;padding:6px 10px;margin-top:6px;}
+/* PROGRESS */
+.dpi{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:.8rem 1rem;margin-bottom:8px;}
+.dph{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.dpn{font-size:13px;font-weight:500;color:var(--tx);}
+.dpp{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;}
+.dpbar{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;}
+.dpfill{height:100%;border-radius:2px;transition:width .5s;}
+.dpst{font-size:11px;color:var(--tx3);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+/* HOME */
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem;}
+.hcard{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:1.2rem;cursor:pointer;transition:all .2s;display:block;text-decoration:none;}
+.hcard:hover{border-color:var(--ac);background:var(--bg3);transform:translateY(-2px);}
+.hc-ic{font-size:22px;margin-bottom:9px;}
+.hc-t{font-size:14px;font-weight:600;color:var(--tx);margin-bottom:3px;}
+.hc-d{font-size:12px;color:var(--tx2);line-height:1.5;}
+.dom-ov{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;}
+.drow{display:flex;align-items:center;gap:14px;padding:11px 1.1rem;border-bottom:1px solid var(--bd);}
+.drow:last-child{border-bottom:none;}
+.dnum{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--ac);min-width:22px;}
+.dinfo{flex:1;}
+.dtitle{font-size:13px;font-weight:500;color:var(--tx);}
+.dwt{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--tx2);}
+.ebar{flex:1;height:5px;background:var(--bg4);border-radius:3px;overflow:hidden;max-width:140px;}
+.efill{height:100%;background:var(--ac);border-radius:3px;}
+/* PORTS */
+.port-card{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;padding:2.5rem;text-align:center;cursor:pointer;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:background .2s;}
+.port-card:hover{background:var(--bg3);}
+.port-service{font-size:22px;font-weight:600;color:var(--tx);margin-bottom:.5rem;}
+.port-proto{font-size:12px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-bottom:1rem;}
+.port-num{font-family:'JetBrains Mono',monospace;font-size:52px;font-weight:700;color:var(--ac);line-height:1;}
+.port-note{font-size:12px;color:var(--tx2);margin-top:.5rem;max-width:500px;}
+/* CHEAT */
+.cs-section{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:13px;}
+.cs-head{padding:8px 14px;background:var(--bg3);border-bottom:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--tx);font-family:'JetBrains Mono',monospace;}
+.cs-tbl{width:100%;border-collapse:collapse;}
+.cs-tbl tr{border-bottom:1px solid var(--bd);}
+.cs-tbl tr:last-child{border-bottom:none;}
+.cs-tbl td{padding:7px 14px;vertical-align:top;line-height:1.5;}
+.cs-tbl td:first-child{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ac);white-space:nowrap;width:30%;padding-right:6px;}
+.cs-tbl td:last-child{font-size:12.5px;color:var(--tx2);}
+.cs-tbl tr:hover td{background:var(--bg3);}
+/* MISC */
+.sec-h{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin-bottom:9px;font-family:'JetBrains Mono',monospace;}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;}
+.tag-d1{background:rgba(79,195,247,.12);color:var(--bl);border:1px solid rgba(79,195,247,.25);}
+.tag-d2{background:rgba(255,92,92,.12);color:var(--rd);border:1px solid rgba(255,92,92,.25);}
+.tag-d3{background:rgba(61,220,132,.12);color:var(--gn);border:1px solid rgba(61,220,132,.25);}
+.tag-d4{background:rgba(255,179,71,.12);color:var(--am);border:1px solid rgba(255,179,71,.25);}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px;}
+@media(max-width:768px){.shell{grid-template-columns:1fr;}.sb{display:none;}.main{padding:1rem;}.sg{grid-template-columns:repeat(2,1fr);}.ref-grid{grid-template-columns:1fr;}.hgrid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-badge">220-1202 V15</div>
+    <div class="sb-title">CompTIA A+<br>Core 2</div>
+    <div class="sb-sub">Study System &bull; 2025</div>
+  </div>
+  <div class="sb-lbl">Study</div>
+  <a class="ni on" onclick="go('home')" href="#"><span class="ic">&#8962;</span>Dashboard</a>
+  <a class="ni" onclick="go('fc')" href="#"><span class="ic">&#9672;</span>Flashcards</a>
+  <a class="ni" onclick="go('qz')" href="#"><span class="ic">&#9675;</span>Quiz Mode</a>
+  <a class="ni" onclick="go('ref')" href="#"><span class="ic">&#8801;</span>Reference</a>
+  <a class="ni" onclick="go('cli')" href="#"><span class="ic">&gt;_</span>CLI Commands</a>
+  <a class="ni" onclick="go('mal')" href="#"><span class="ic">&#9763;</span>Malware Removal</a>
+  <a class="ni" onclick="go('ports')" href="#"><span class="ic">#</span>Ports Drill</a>
+  <a class="ni" onclick="go('cs')" href="#"><span class="ic">&#9733;</span>Cheat Sheet</a>
+  <a class="ni" onclick="go('prog')" href="#"><span class="ic">&#9678;</span>Progress</a>
+  <div class="sb-lbl">Domains</div>
+  <a class="ni" onclick="goFC('d1')" href="#" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D1 &bull; Operating Systems</a>
+  <a class="ni" onclick="goFC('d2')" href="#" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D2 &bull; Security</a>
+  <a class="ni" onclick="goFC('d3')" href="#" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D3 &bull; Troubleshooting</a>
+  <a class="ni" onclick="goFC('d4')" href="#" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D4 &bull; Ops</a>
+  <div class="sb-prog">
+    <div class="sb-prog-lbl">Overall accuracy</div>
+    <div class="sb-pbar"><div class="sb-pfill" id="sb-fill" style="width:0%"></div></div>
+    <div class="sb-pstat" id="sb-stat">0 cards studied</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HOME -->
+<div class="pg on" id="pg-home">
+  <div class="ph">
+    <div class="pt"><span class="pfx mn">$</span>CompTIA A+ Core 2 &mdash; 220-1202 V15</div>
+    <div class="ps">Launched March 2025 &bull; 4 domains &bull; Max 90 questions &bull; Passing score 700/900 &bull; 90 minutes</div>
+  </div>
+  <div class="sg">
+    <div class="sc"><div class="sn ac" id="h-tot">0</div><div class="sl">Cards Studied</div></div>
+    <div class="sc"><div class="sn gn" id="h-pct">&mdash;</div><div class="sl">Accuracy</div></div>
+    <div class="sc"><div class="sn am" id="h-qz">&mdash;</div><div class="sl">Quiz Score</div></div>
+    <div class="sc"><div class="sn" id="h-str">0</div><div class="sl">Streak</div></div>
+  </div>
+  <div class="hgrid">
+    <div class="hcard" onclick="go('fc')"><div class="hc-ic">&#9672;</div><div class="hc-t">Flashcards</div><div class="hc-d">80 cards &bull; all 4 domains &bull; flip, mark, track</div></div>
+    <div class="hcard" onclick="go('qz')"><div class="hc-ic">&#9675;</div><div class="hc-t">Quiz Mode</div><div class="hc-d">30 scenario MCQs &bull; exam style &bull; full explanations</div></div>
+    <div class="hcard" onclick="go('ref')"><div class="hc-ic">&#8801;</div><div class="hc-t">Reference</div><div class="hc-d">Ports &bull; malware &bull; wireless &bull; all key tables</div></div>
+    <div class="hcard" onclick="go('cli')"><div class="hc-ic">&gt;_</div><div class="hc-t">CLI Commands</div><div class="hc-d">Obj 1.2 + Obj 1.11 only &mdash; nothing off-syllabus</div></div>
+    <div class="hcard" onclick="go('mal')"><div class="hc-ic">&#9763;</div><div class="hc-t">Malware Removal</div><div class="hc-d">Official 10-step procedure &bull; commands &bull; exam tips</div></div>
+    <div class="hcard" onclick="go('ports')"><div class="hc-ic">#</div><div class="hc-t">Ports Drill</div><div class="hc-d">Interactive port flashcard drill &bull; full reference table</div></div>
+    <div class="hcard" onclick="go('cs')"><div class="hc-ic">&#9733;</div><div class="hc-t">Cheat Sheet</div><div class="hc-d">Everything exam-critical on one scrollable page</div></div>
+    <div class="hcard" onclick="go('prog')"><div class="hc-ic">&#9678;</div><div class="hc-t">Progress</div><div class="hc-d">Per-domain accuracy &bull; colour-coded weak spots</div></div>
+  </div>
+  <div class="sec-h">Domain Weights &mdash; 220-1202 V15</div>
+  <div class="dom-ov">
+    <div class="drow"><div class="dnum">D1</div><div class="dinfo"><div class="dtitle">Operating Systems</div></div><div class="ebar"><div class="efill" style="width:28%"></div></div><div class="dwt">28%</div></div>
+    <div class="drow"><div class="dnum">D2</div><div class="dinfo"><div class="dtitle">Security</div></div><div class="ebar"><div class="efill" style="width:28%"></div></div><div class="dwt">28%</div></div>
+    <div class="drow"><div class="dnum">D3</div><div class="dinfo"><div class="dtitle">Software Troubleshooting</div></div><div class="ebar"><div class="efill" style="width:23%"></div></div><div class="dwt">23%</div></div>
+    <div class="drow"><div class="dnum">D4</div><div class="dinfo"><div class="dtitle">Operational Procedures</div></div><div class="ebar"><div class="efill" style="width:21%"></div></div><div class="dwt">21%</div></div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="pg" id="pg-fc">
+  <div class="ph"><div class="pt"><span class="pfx mn">&#9672;</span>Flashcards</div><div class="ps">Space=flip &bull; Arrow keys=navigate &bull; 1=correct &bull; 0=wrong</div></div>
+  <div class="fb-wrap" id="fc-filters"></div>
+  <div class="fc-top"><span class="fc-ctr mn" id="fc-ctr">1/80</span><span class="tag tag-d1" id="fc-tag">D1</span></div>
+  <div class="fc-bar-wrap"><div class="fc-bar" id="fc-bar" style="width:0%"></div></div>
+  <div class="fc-wrap" onclick="flipCard()">
+    <div class="fc-inner" id="fc-inner">
+      <div class="fc-face fc-front"><div class="fc-dtag" id="fc-dt">OPERATING SYSTEMS</div><div class="fc-q" id="fc-q">Loading...</div><div class="fc-hint mn">[click to flip]</div></div>
+      <div class="fc-face fc-back"><div class="fc-dtag" id="fc-dt2">ANSWER</div><div class="fc-a" id="fc-a"></div><div class="fc-hint mn">[click to flip back]</div></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-gh" onclick="fcPrev()">&#8592; prev</button>
+    <button class="btn btn-rd" onclick="mark(false)">&#10005; wrong</button>
+    <button class="btn btn-gn" onclick="mark(true)">&#10003; correct</button>
+    <button class="btn btn-gh" onclick="fcNext()">next &#8594;</button>
+  </div>
+  <div style="text-align:center;margin-top:.7rem;"><button class="btn btn-gh" onclick="shuffleFC()" style="font-size:12px;">&#8644; shuffle</button></div>
+</div>
+
+<!-- QUIZ -->
+<div class="pg" id="pg-qz">
+  <div class="ph"><div class="pt"><span class="pfx mn">&#9675;</span>Quiz Mode</div><div class="ps">Scenario-based &bull; CompTIA exam style &bull; shuffled each attempt</div></div>
+  <div class="fb-wrap" id="qz-filters"></div>
+  <div id="qz-area"></div>
+</div>
+
+<!-- REFERENCE -->
+<div class="pg" id="pg-ref">
+  <div class="ph"><div class="pt"><span class="pfx mn">&#8801;</span>Reference</div><div class="ps">Everything you need to memorise &mdash; by domain</div></div>
+  <div class="fb-wrap" id="ref-filters"></div>
+  <div class="ref-grid" id="ref-area"></div>
+</div>
+
+<!-- CLI -->
+<div class="pg" id="pg-cli">
+  <div class="ph"><div class="pt"><span class="pfx mn">&gt;_</span>CLI Commands</div><div class="ps">Obj 1.2 Windows CMD navigation + tools &bull; Obj 1.11 Linux &bull; 220-1202 V15 only</div></div>
+  <div class="cli-tb">
+    <input class="cli-srch" id="cli-s" type="text" placeholder="Search command, syntax, description..." oninput="filterCLI()">
+    <button class="fb on" onclick="setCC('all',this)">All</button>
+    <button class="fb" onclick="setCC('nav',this)">Navigation</button>
+    <button class="fb" onclick="setCC('net',this)">Networking</button>
+    <button class="fb" onclick="setCC('disk',this)">Disk</button>
+    <button class="fb" onclick="setCC('sys',this)">System</button>
+    <button class="fb" onclick="setCC('linux',this)">Linux</button>
+    <span class="cli-cnt" id="cli-cnt"></span>
+  </div>
+  <div class="cli-wrap"><table class="ctbl" id="ctbl"><thead><tr><th>Command</th><th>Shell</th><th>Syntax / Example</th><th>What it does</th><th>Note</th></tr></thead><tbody id="ctbody"></tbody></table></div>
+</div>
+
+<!-- MALWARE -->
+<div class="pg" id="pg-mal">
+  <div class="ph"><div class="pt"><span class="pfx mn">&#9763;</span>Malware Removal</div><div class="ps">Official CompTIA best-practice procedure &bull; 220-1202 objective 3.3</div></div>
+  <div id="mal-area"></div>
+</div>
+
+<!-- PORTS DRILL -->
+<div class="pg" id="pg-ports">
+  <div class="ph"><div class="pt"><span class="pfx mn">#</span>Ports Drill</div><div class="ps">Tap the card to reveal &bull; trains port-number muscle memory</div></div>
+  <div style="display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center;">
+    <button class="btn btn-ac" onclick="startDrill()">Start Drill</button>
+    <button class="btn btn-gh" onclick="shuffleDrill()">&#8644; Shuffle</button>
+    <span id="drill-score" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--tx2);"></span>
+  </div>
+  <div class="port-card" id="port-card" onclick="togglePort()">
+    <div class="port-service" id="p-svc">Click Start Drill</div>
+    <div class="port-proto" id="p-proto"></div>
+    <div id="p-ans" style="display:none;">
+      <div class="port-num" id="p-num"></div>
+      <div class="port-note" id="p-note"></div>
+    </div>
+    <div style="font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-top:1.25rem;" id="p-hint"></div>
+  </div>
+  <div style="margin-top:.9rem;display:flex;gap:8px;justify-content:center;">
+    <button class="btn btn-rd" onclick="dWrong()">&#10005; Wrong</button>
+    <button class="btn btn-gn" onclick="dRight()">&#10003; Got it</button>
+  </div>
+  <div style="margin-top:1.5rem;">
+    <div class="sec-h">All Ports Reference</div>
+    <div class="cli-wrap"><table class="ctbl"><thead><tr><th style="width:90px;">Port</th><th style="width:80px;">Protocol</th><th>Service</th><th>Notes</th></tr></thead><tbody id="ports-ref"></tbody></table></div>
+  </div>
+</div>
+
+<!-- CHEAT SHEET -->
+<div class="pg" id="pg-cs">
+  <div class="ph"><div class="pt"><span class="pfx mn">&#9733;</span>Cheat Sheet</div><div class="ps">Everything exam-critical on one page</div></div>
+  <div id="cs-area"></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="pg" id="pg-prog">
+  <div class="ph"><div class="pt"><span class="pfx mn">&#9678;</span>Progress</div><div class="ps">Per-domain accuracy &bull; green &ge;80% &bull; amber &ge;60% &bull; red &lt;60%</div></div>
+  <div class="sg" style="margin-bottom:1.1rem;">
+    <div class="sc"><div class="sn ac" id="pg-tot">0</div><div class="sl">Cards Reviewed</div></div>
+    <div class="sc"><div class="sn gn" id="pg-pct">&mdash;</div><div class="sl">Accuracy</div></div>
+    <div class="sc"><div class="sn am" id="pg-qsc">&mdash;</div><div class="sl">Quiz Score</div></div>
+    <div class="sc"><div class="sn" id="pg-str">0</div><div class="sl">Streak</div></div>
+  </div>
+  <div class="sec-h">By Domain</div>
+  <div id="pg-doms"></div>
+  <div style="margin-top:1.1rem;"><button class="btn btn-rd" onclick="resetAll()" style="font-size:12px;">Reset all progress</button></div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────────────────
+const DOMS=[
+  {id:'all',label:'All Domains'},
+  {id:'d1',label:'D1 Operating Systems',short:'OS'},
+  {id:'d2',label:'D2 Security',short:'Security'},
+  {id:'d3',label:'D3 Troubleshooting',short:'Troubleshoot'},
+  {id:'d4',label:'D4 Ops & Procedures',short:'Ops'},
+];
+
+const FC=[
+  // DOMAIN 1
+  {d:'d1',q:'What are the four Windows editions tested in 220-1202?',a:'Home - no BitLocker, no domain join, no gpedit, no RDP host, no Hyper-V\nPro - adds BitLocker, domain join, gpedit.msc, RDP host, Hyper-V\nPro for Workstations - adds ReFS, persistent memory, 4 CPUs, 6TB RAM\nEnterprise - adds AppLocker, DirectAccess, volume licensing\n\nWindows 11 requirements: UEFI + TPM 2.0 + 64-bit CPU + 4GB RAM + 64GB storage'},
+  {d:'d1',q:'What is the difference between a workgroup and a domain?',a:'Workgroup: peer-to-peer, each machine manages its own accounts, no central auth, max ~20 PCs.\n\nDomain: centralized via Active Directory (AD) on a Domain Controller (DC). Single sign-on, Group Policy, centralized user management, audit trails.'},
+  {d:'d1',q:'Name all filesystem types tested in 220-1202.',a:'NTFS - Windows default, permissions, journaling, EFS encryption, large files\nFAT32 - cross-platform, max 4GB file size, no permissions\nexFAT - flash drives, large files, cross-platform, no journaling\nReFS - Resilient FS, data integrity, Pro for Workstations only\next3/ext4 - Linux native\nAPFS - Apple File System, macOS/iOS, SSD-optimized'},
+  {d:'d1',q:'What are the key Windows administrative tools?',a:'taskmgr - Task Manager: processes, performance, startup, users\neventvwr.msc - Event Viewer: Application, Security, System, Setup logs\ndiskmgmt.msc - Disk Management: partition, format, assign drive letters\ndevmgmt.msc - Device Manager: drivers, hardware status\nservices.msc - Services: start/stop/configure all services\nmsconfig - System Configuration: boot options, startup, safe mode\nregedit - Registry Editor: 5 hives\nsecpol.msc - Local Security Policy: password, lockout, audit\nlusrmgr.msc - Local Users and Groups'},
+  {d:'d1',q:'What is the Windows installation process and upgrade paths?',a:'Boot methods: USB, optical, PXE network, internal drive partition\nInstall types: Clean install (wipes), In-place upgrade (preserves data/apps), Image deployment (MDT/WDS), Repair installation\n\nUpgrade paths (same architecture only):\nHome to Pro: supported in-place\nPro to Enterprise: license change\nCross-architecture (32-bit to 64-bit): clean install required\nCannot downgrade in-place'},
+  {d:'d1',q:'What is the difference between MBR and GPT partitioning?',a:'MBR (Master Boot Record): legacy BIOS, max 4 primary partitions, max 2TB per disk\n\nGPT (GUID Partition Table): UEFI-based, 128 partitions, supports >2TB, backup partition table at disk end\n\nWindows 11 requires UEFI/GPT. BitLocker works on both.\nConvert without data loss: mbr2gpt /convert /allowFullOS'},
+  {d:'d1',q:'What are Windows startup control locations?',a:'Task Manager > Startup tab - enable/disable items, see startup impact\nmsconfig - boot options (safe mode, no GUI boot), service management\nservices.msc - Automatic, Manual, Disabled, Automatic Delayed Start\nTask Scheduler - time/event-based tasks (malware common here)\nStartup folder - %AppData%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\nRegistry - HKLM/HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run'},
+  {d:'d1',q:'What is the Windows Registry and its 5 hives?',a:'Hierarchical database storing Windows configuration. Edit with regedit.exe.\nALWAYS export backup before changes: reg export key backup.reg\n\nHKLM - system-wide settings, hardware, all-users software\nHKCU - current logged-in user preferences\nHKCR - file associations and COM objects\nHKU - all loaded user profiles\nHKCC - current hardware profile (subset of HKLM)\n\nValue types: REG_SZ (string), REG_DWORD (32-bit int), REG_BINARY, REG_MULTI_SZ'},
+  {d:'d1',q:'What are Control Panel vs Settings in modern Windows?',a:'Control Panel: legacy interface, all options still accessible\nKey tools: Device Manager, Programs and Features, Network and Sharing Center, User Accounts, Windows Defender Firewall, Administrative Tools\n\nSettings app (Win10/11): modern UI for daily use\nKey areas: System, Accounts, Update and Security, Privacy, Apps, Devices\n\nBoth exist in parallel. Settings is primary in Win11 but Control Panel is still tested.'},
+  {d:'d1',q:'What is Group Policy and how is it applied?',a:'Centralized Windows setting management for domain environments via Group Policy Objects (GPOs).\n\nApplication order (LSDOU - later overrides earlier):\nLocal > Site > Domain > Organizational Unit\n\ngpedit.msc - local Group Policy editor (non-domain, Pro+ only)\nGPMC - Group Policy Management Console (domain)\ngpupdate /force - immediately reapply all policies\ngpresult /r - show resultant policy applied to current user/machine'},
+  {d:'d1',q:'What is Hyper-V and what editions support it?',a:'Microsoft built-in Type 1 hypervisor (bare-metal). Available on Pro, Pro for Workstations, Enterprise - NOT Home.\n\nRequirements: 64-bit CPU with SLAT support, 4GB+ RAM, virtualization enabled in BIOS (Intel VT-x or AMD-V)\n\nType 1 (bare-metal): Hyper-V, VMware ESXi, Xen - run directly on hardware\nType 2 (hosted): VirtualBox, VMware Workstation - run on host OS'},
+  {d:'d1',q:'What are the key macOS features tested?',a:'Finder - file manager (like Windows Explorer)\nTerminal - command-line shell (bash/zsh), POSIX-compliant\nTime Machine - built-in backup to external drive\nFileVault - full-disk encryption (AES-128 XTS)\nDisk Utility - format, partition, repair, SMART status\nForce Quit (Cmd+Opt+Esc) - kill frozen apps\nSpotlight (Cmd+Space) - system-wide search\niCloud - cloud sync for files, settings, Keychain\nbrew (Homebrew) - third-party package manager for CLI tools'},
+  {d:'d1',q:'What are key Linux features tested in 220-1202?',a:'Shell/terminal - command-line interface (bash default)\nPackage managers: apt/apt-get (Debian/Ubuntu), yum (RHEL/CentOS)\nFilesystem: ext3/ext4, mount points instead of drive letters\nFile permissions: rwxr-xr-x format, chmod to change, chown for ownership\nSamba - allows Linux to share files with Windows via SMB protocol\nBest practices: strong passwords, restrict root, disable unused services, monitor logs'},
+  {d:'d1',q:'What are iOS vs Android key differences?',a:'iOS (Apple): closed ecosystem, App Store only, iCloud backup, MDM via Apple Business Manager, no sideloading by default\n\nAndroid (Google): open ecosystem, Google Play + APK sideloading (security risk), Google Drive backup, Android Enterprise MDM, variety of manufacturers\n\nBoth: OTA updates, MDM remote wipe, per-app permissions, biometrics, device encryption when passcode set, VPN support'},
+  {d:'d1',q:'What are cloud-based productivity tools tested?',a:'Microsoft 365 (Office 365): Word, Excel, PowerPoint, Teams, OneDrive - cloud-hosted, subscription model, admin console for user management\n\nGoogle Workspace: Docs, Sheets, Slides, Drive, Gmail, Meet - browser-based, collaboration-first\n\nKey concepts: SSO (Single Sign-On), data sync across devices, real-time collaboration, admin portal, licensing management, conditional access'},
+
+  // DOMAIN 2
+  {d:'d2',q:'What are the core security measures in 220-1202?',a:'Authentication: passwords, PINs, biometrics, smart cards, tokens\nMFA: something you KNOW + something you HAVE + something you ARE\nPrinciple of least privilege: minimum permissions for the job\nAccount lockout: lock after N failed attempts\nEndpoint hardening: patch OS/apps, enable firewall, AV/EDR, disable unused services\nFull-disk encryption: BitLocker (Windows), FileVault (macOS)\nSecure boot: prevents unauthorized OS from loading at startup'},
+  {d:'d2',q:'What is the AAA security framework?',a:'Authentication (AuthN) - proving WHO you are\nMethods: password, biometric, smart card, hardware token, certificate\n\nAuthorization (AuthZ) - determining WHAT you can access after authentication\nMethods: NTFS permissions, RBAC, group membership, ACLs\n\nAccounting - tracking WHAT you did\nMethods: audit logs, Event Viewer Security log, SIEM systems\n\nAll three required for complete access control.'},
+  {d:'d2',q:'What is BitLocker and what does it require?',a:'Windows full-disk encryption using AES 128/256-bit.\n\nRequires: TPM chip v1.2+ AND Windows Pro/Enterprise/Education\n\nBitLocker To Go - encrypts removable USB drives\n\nRecovery key MUST be backed up - losing it with no recovery key = permanent data loss\n\nEFS (Encrypting File System) - file-level encryption, NTFS only, tied to user account, complementary to BitLocker'},
+  {d:'d2',q:'What are NTFS permissions and how do they combine with Share permissions?',a:'NTFS permissions: Full Control, Modify, Read and Execute, List Folder Contents, Read, Write\nApply locally AND over the network. Supports inheritance.\n\nShare permissions: Full Control, Change, Read\nApply ONLY over the network. Simpler.\n\nCombined access rule: most restrictive of NTFS and Share wins\n\nExplicit Deny ALWAYS overrides Allow, regardless of other permissions.'},
+  {d:'d2',q:'What is UAC and why does it matter?',a:'User Account Control - prompts for elevation when admin rights are needed, preventing silent privilege escalation by malware.\n\nAdmin account: gets consent prompt (Yes/No dialog)\nStandard user: must enter admin credentials to elevate\n\nNever disable UAC in production - significantly increases attack surface.\n\nRelated: Standard user accounts for daily work (not admin) is a best practice regardless of UAC.'},
+  {d:'d2',q:'What wireless security protocols must you know cold?',a:'WEP - 24-bit IV + RC4, completely broken, never use\nWPA-TKIP - improved IV but RC4 still used, deprecated\nWPA2-AES/CCMP - current standard, AES-128, vulnerable to KRACK (patch it)\nWPA3-SAE - latest, SAE replaces PSK, no offline dictionary attacks, forward secrecy\nWPS PIN - 8-digit PIN, brute-forceable design flaw, DISABLE IT always\n\nRemember: WEP=broken, WPS=disable, WPA3=best'},
+  {d:'d2',q:'Name ALL social engineering attack types tested.',a:'Phishing - fake email with malicious link or attachment\nVishing - voice/phone call social engineering\nSmishing - SMS text-based phishing\nSpear phishing - targeted phishing at specific individual or org\nWhaling - spear phishing targeting executives (CEO, CFO)\nQR code phishing - malicious QR codes directing to fake sites\nTailgating/piggybacking - physically following authorized person into secure area\nShoulder surfing - watching someone type credentials\nImpersonation - pretending to be IT, vendor, or authority\nDumpster diving - searching discarded documents for sensitive info'},
+  {d:'d2',q:'What network-based threats are on the 220-1202?',a:'DoS - Denial of Service, flood from single source to overwhelm target\nDDoS - Distributed DoS, flood from many sources (botnet)\nEvil twin - rogue AP mimicking legitimate network SSID to intercept traffic\nZero-day - exploit for unknown/unpatched vulnerability (no defense until patched)\nSpoofing - faking IP, MAC, or email address\nOn-path attack (MITM) - intercepting communication between two parties\nBrute force - trying all possible password combinations\nDictionary attack - using wordlist of common passwords'},
+  {d:'d2',q:'What is data destruction? Which methods work on SSDs?',a:'HDD methods: Overwriting (DoD 5220.22-M), Degaussing (magnetic field), Physical shredding\n\nSSD methods: ATA Secure Erase command, Manufacturer secure erase tool, Encryption + wipe, Physical shredding\n\nDEGAUSSING DOES NOT WORK ON SSDs - SSDs store data electrically (NAND flash), not magnetically\n\nSecure disposal requires: certificate of destruction for compliance (HIPAA, SOX, PCI-DSS)'},
+  {d:'d2',q:'What are modern security tools tested in 220-1202?',a:'Antivirus/Anti-malware - signature + heuristic scanning, real-time protection\nEDR (Endpoint Detection and Response) - advanced agent, behavioral analysis, threat hunting, automated response\nMDR (Managed Detection and Response) - outsourced EDR service with human analysts\nXDR (Extended Detection and Response) - cross-platform: endpoints + network + cloud in one platform\nEmail security gateways - filter spam, phishing, malicious attachments\nWindows Defender Antivirus - built-in, managed via Intune or SCCM'},
+  {d:'d2',q:'What is Zero Trust security?',a:'"Never trust, always verify" - assume breach at all times, verify every request.\n\nKey principles:\n- Verify explicitly: always authenticate and authorize, every time\n- Use least privilege: just-in-time access, just-enough-access\n- Assume breach: limit blast radius, encrypt everything, monitor actively\n\nContrast with perimeter security: old model assumed internal traffic was safe - Zero Trust treats ALL traffic as untrusted regardless of source.'},
+  {d:'d2',q:'What is symmetric vs asymmetric encryption?',a:'Symmetric - ONE shared key encrypts and decrypts. Fast. Used for bulk data.\nExamples: AES-128, AES-256, DES (broken), 3DES (deprecated)\nProblem: key distribution - how do you securely share the key?\n\nAsymmetric - KEY PAIR: public key encrypts/verifies, private key decrypts/signs. Slow.\nExamples: RSA, ECC, Diffie-Hellman\nSolves key exchange problem.\n\nIn TLS/HTTPS: asymmetric handshake exchanges a symmetric session key, then symmetric for speed.'},
+  {d:'d2',q:'What are digital certificates and PKI?',a:'Digital certificate - binds a public key to an identity, signed by a Certificate Authority (CA)\nContents: subject CN, public key, issuer, validity dates, serial number, CA digital signature\n\nPKI hierarchy: Root CA > Intermediate CA > End-entity certificate\n\nTrust comes from root CAs pre-installed in OS/browser trust store\n\nCertificate error in browser could mean: wrong date/time on client, expired cert, self-signed cert, or on-path (MITM) attack - investigate!'},
+  {d:'d2',q:'What are the main access control models?',a:'DAC (Discretionary) - owner controls who accesses their resources. Windows NTFS default.\nMAC (Mandatory) - system enforces based on classification labels (Top Secret, Secret). Government/military.\nRBAC (Role-Based) - permissions assigned to roles, users assigned roles. Enterprise standard.\nABAC (Attribute-Based) - access based on user, resource, and environment attributes. Most flexible.\nRule-based - access based on specific rules (firewall rules, time-of-day restrictions).'},
+  {d:'d2',q:'What are SOHO network security hardening steps?',a:'1. Change default admin username AND password on router\n2. Disable WPS - PIN is brute-forceable\n3. Use WPA3 if supported, otherwise WPA2-AES. Never WEP or TKIP.\n4. Update router firmware regularly\n5. Enable router firewall\n6. Disable remote management unless required\n7. Segment IoT devices on guest network or separate VLAN\n8. Change default SSID (generic names reveal manufacturer)\n9. Enable guest network for visitors (isolated from main LAN)'},
+  {d:'d2',q:'What is the difference between IDS and IPS?',a:'IDS (Intrusion Detection System) - PASSIVE. Monitors and ALERTS only. Does not block.\nTypes: NIDS (network-based), HIDS (host-based)\n\nIPS (Intrusion Prevention System) - ACTIVE. Monitors AND BLOCKS inline.\nSits in the traffic path.\n\nDetection methods:\nSignature-based - known attack patterns, must update signatures regularly\nAnomaly-based - detects deviation from baseline, can catch zero-days but more false positives\n\nEDR is the modern host-based equivalent with behavioral analysis.'},
+
+  // DOMAIN 3
+  {d:'d3',q:'What are common Windows boot issues and their fixes?',a:'No POST - hardware failure, check RAM, GPU, power connections\nMissing OS error - corrupt MBR/boot sector, run bootrec /fixmbr, /fixboot, /rebuildbcd from WinRE\nBSOD (Blue Screen of Death) - note stop code, check Event Viewer, update/rollback drivers, test RAM\nSafe Mode - minimal drivers, no startup items, use to remove malware or bad drivers\nStartup Repair (WinRE) - automated fix for common boot problems\nSystem Restore - rollback to restore point, does NOT affect personal files'},
+  {d:'d3',q:'What are the bootrec commands and what does each fix?',a:'All run from WinRE Command Prompt (boot from USB or 3 failed boots):\n\nbootrec /fixmbr - rewrites Master Boot Record, removes MBR malware\nbootrec /fixboot - rewrites active partition boot sector\nbootrec /scanos - scans all disks for Windows installs, adds to boot list\nbootrec /rebuildbcd - rebuilds Boot Configuration Data from scratch\n\nRun in order: fixmbr > fixboot > rebuildbcd for maximum coverage'},
+  {d:'d3',q:'What is the Windows Recovery Environment (WinRE)?',a:'Stripped-down Windows for repair. Contains:\n- Startup Repair (automated)\n- System Restore (rollback)\n- System Image Recovery (from backup)\n- Command Prompt (manual repair)\n- Reset this PC (reinstall option)\n\nAccess: Shift+Restart > Troubleshoot > Advanced Options\nOR: boot from Windows USB > Repair your computer\nOR: 3 consecutive failed boots triggers automatically\n\nCommand Prompt in WinRE runs as System account.'},
+  {d:'d3',q:'What are common BSOD stop codes?',a:'0x0000007B - INACCESSIBLE_BOOT_DEVICE: boot controller driver missing or corrupt, wrong boot disk\n0x00000024 - NTFS_FILE_SYSTEM: NTFS corruption, run chkdsk /f /r\n0x0000007E - SYSTEM_THREAD_EXCEPTION: driver error, check Event Viewer System log\n0xC000021A - Windows subsystem failure: corrupt SAM or SYSTEM hive\n0x00000050 - PAGE_FAULT_IN_NONPAGED_AREA: bad RAM or driver, run Memory Diagnostics\n\nGeneral: note code > Event Viewer > check drivers > run sfc/dism > test RAM'},
+  {d:'d3',q:'What are malware infection symptoms?',a:'Unexpected pop-ups and browser redirects\nHomepage or default search engine changed without user action\nAntivirus disabled or unable to update\nUnknown processes with high CPU, RAM, or network usage\nPerformance severely degraded\nFiles encrypted or renamed with strange extensions\nUnauthorized account changes or new admin accounts appearing\nUnusual outbound network traffic at odd hours\nNew toolbars or browser extensions not installed by user\nTask Scheduler showing unknown scheduled tasks'},
+  {d:'d3',q:'What are common application troubleshooting steps?',a:'App crashes: Event Viewer > Application log > find error ID and crash details\nMissing DLL: reinstall app, or install Visual C++ redistributables / .NET Framework\nCompatibility issue: right-click exe > Properties > Compatibility > run as older Windows version\nHigh CPU/RAM: Task Manager > End process or update/reinstall app\nForce kill: taskkill /im app.exe /f (Windows) or Cmd+Opt+Esc (macOS)\nClean reinstall: uninstall > delete %AppData%\\AppName folder > reinstall fresh\nDriver conflict: Device Manager > yellow exclamation mark > update or rollback driver'},
+  {d:'d3',q:'What are common network troubleshooting steps?',a:'1. Physical: cable lights, try different cable/port, check Wi-Fi signal\n2. IP config: ipconfig - if APIPA 169.254.x.x then DHCP failed\n3. Loopback: ping 127.0.0.1 - confirms local TCP/IP stack working\n4. Default gateway: ping gateway IP - tests local LAN connectivity\n5. External IP: ping 8.8.8.8 - tests internet routing, bypasses DNS\n6. DNS: ping google.com - if step 5 works but this fails, DNS issue\n7. ipconfig /flushdns - clear stale DNS cache\n8. tracert - find which hop drops packets'},
+  {d:'d3',q:'What are mobile device troubleshooting steps?',a:'App crashing: clear app cache/data > update > reinstall\nDevice frozen: force restart\n  iPhone: Volume Up + Volume Down briefly, then hold Side button\n  Android: hold Power + Volume Down\nNo cellular: toggle airplane mode, check carrier settings, reseat SIM\nBattery draining: check background apps, location services, screen brightness, battery health\nWi-Fi issues: forget network > reconnect, or reset network settings\nBluetooth fails: forget device > pairing mode > re-pair\nFactory reset: LAST RESORT, back up first. Settings > General > Reset (iOS) or Factory Reset (Android)'},
+  {d:'d3',q:'What are printer troubleshooting steps?',a:'Cannot print: verify online (not "Use Printer Offline"), cable/Wi-Fi, default printer set correctly\n\nPrint queue stuck: services.msc > Print Spooler > Stop > delete all files in C:\\Windows\\System32\\spool\\PRINTERS > Start\n\nGarbled output: wrong driver, uninstall and reinstall correct driver from manufacturer website\n\nLaser streaks/lines: dirty drum or depleted toner, replace cartridge, run cleaning page\n\nInkjet gaps/streaks: clogged nozzles, run print head cleaning utility\n\nPaper jams: remove gently, check for torn pieces, clean rollers with isopropyl alcohol'},
+  {d:'d3',q:'What are common PC security troubleshooting symptoms?',a:'Pop-ups everywhere: adware or browser hijack, run malware scan\nSlow performance: check startup items, Task Manager processes, run sfc /scannow\nUnknown network connections: netstat -an, check unexpected LISTENING ports\nAccounts locked out: Event Viewer Security log, Event ID 4625 (failed login)\nBrowser redirects: check extensions, hosts file, proxy settings\nCertificate errors: wrong date/time, or on-path (MITM) attack\nRansomware: disconnect from network IMMEDIATELY, do not pay, restore from clean backup'},
+  {d:'d3',q:'What are the Safe Mode options and when to use each?',a:'Safe Mode (Minimal): only essential drivers, no networking, no startup items\n  Use for: removing malware, rolling back bad drivers, fixing startup crashes\n\nSafe Mode with Networking: adds network drivers\n  Use for: downloading AV tools, updating definitions during cleanup\n\nSafe Mode with Command Prompt: boots directly to CMD\n  Use for: advanced repair commands when GUI not needed\n\nAccess: F8 (legacy), msconfig > Boot > Safe boot, Shift+Restart > Startup Settings'},
+
+  // DOMAIN 4
+  {d:'d4',q:'What is the change management process?',a:'1. Request - document scope, risk, rollback plan, business justification\n2. Review - Change Advisory Board (CAB) evaluates risk and impact\n3. Approve - authorized sign-off\n4. Test - implement in staging/dev environment first\n5. Implement - deploy in maintenance window with rollback plan ready\n6. Verify - confirm success, test full functionality\n7. Document - record results, config changes, lessons learned\n\nChange types: Standard (pre-approved, routine), Normal (requires CAB), Emergency (expedited, retroactive approval)'},
+  {d:'d4',q:'What backup types must you know?',a:'Full - ALL data, slowest backup, fastest restore, most storage\nIncremental - changes since LAST backup (any type), fastest backup, slowest restore (need full + ALL incrementals)\nDifferential - changes since LAST FULL, medium speed, faster restore than incremental (need full + LATEST diff only)\nSnapshot - point-in-time copy, used in virtualization\n\n3-2-1 Rule: 3 copies, 2 different media types, 1 offsite or cloud\n\nRTO - max acceptable downtime (how long can we be down?)\nRPO - max acceptable data loss in time (= backup frequency)\nMTTR - Mean Time To Repair\nMTBF - Mean Time Between Failures'},
+  {d:'d4',q:'What documentation must IT technicians maintain?',a:'Network diagrams - logical (IP addressing, topology) and physical (cable runs, rack layout)\nAsset inventory - hardware/software/license tracking with serial numbers\nConfiguration baselines - documented known-good system states\nSOPs (Standard Operating Procedures) - step-by-step procedures for common tasks\nChange log - record of all changes with timestamps and responsible party\nIncident reports - what happened, what was done, root cause, recommendations\nKnowledge base - searchable articles for known issues and fixes\nChain of custody - forensic documentation for evidence handling'},
+  {d:'d4',q:'What is the CompTIA 6-step troubleshooting methodology?',a:'1. Identify the problem - gather symptoms, ask user questions, check logs, reproduce the issue\n2. Establish a theory of probable cause - consider obvious causes first\n3. Test the theory - if confirmed proceed; if not, establish new theory or escalate\n4. Establish a plan of action - resolve the issue, identify potential side effects\n5. Implement the solution or escalate - fix it or hand off with full documentation\n6. Verify full system functionality - confirm fix worked, prevent recurrence\n7. Document findings - what was wrong, what was done, result (sometimes listed as step 6 with verify)'},
+  {d:'d4',q:'What are safety and environmental procedures?',a:'ESD: anti-static wrist strap + mat + bags, never touch PCB traces or pins\nLOTO (Lockout/Tagout): mandatory before working on powered equipment\nBattery safety: lithium batteries can cause fire, never puncture, proper disposal only\nCRT monitors: contain lead, certified e-waste recycler required\nLaser toner: do not inhale, manufacturer recycling program\nFire: Class C (electrical) = CO2, dry chemical, or clean agent ONLY, never water\nLifting: bend knees, keep load close to body, team lift for >50 lbs\nSDS/MSDS: Safety Data Sheet required for any chemical on-site (OSHA)'},
+  {d:'d4',q:'What are physical security controls?',a:'Badge/key card access - controlled entry with full audit trail of who entered when\nMan-trap (airlock) - two-door entry, only one opens at a time, prevents tailgating\nCCTV - video surveillance, deterrent and evidence\nCable locks - Kensington lock, secures laptops to desks\nAsset tags - barcode/RFID for hardware tracking\nClean desk policy - sensitive info locked away when not in use\nPrivacy screens - prevent shoulder surfing on monitors\nServer room locks - physical security for critical infrastructure'},
+  {d:'d4',q:'What are scripting basics in 220-1202 V15?',a:'PowerShell (.ps1) - Windows management, AD automation, task scheduling\n  Execution policy: Restricted (default), RemoteSigned (allow local scripts), Bypass\nBash (.sh) - Linux/macOS automation, file operations, cron jobs\nPython (.py) - cross-platform, data manipulation, automation, APIs\nBatch (.bat) - legacy Windows, simple CMD automation\n\nKey uses: user provisioning, patch deployment, log parsing, backup scripts, scheduled tasks\n\nGet-ExecutionPolicy / Set-ExecutionPolicy RemoteSigned'},
+  {d:'d4',q:'What is a ticketing system and key fields?',a:'Software tracking support requests from open to resolution.\n\nCore fields: Ticket ID, timestamp, requester, category, priority, status, assigned tech, SLA timer, escalation path, resolution notes, root cause\n\nPriority levels: P1 Critical (15min response/1hr resolve), P2 High, P3 Medium, P4 Low (next business day)\n\nSLA (Service Level Agreement): contractual response and resolution time targets\n\nCommon tools: ServiceNow, Jira Service Management, Zendesk, Freshdesk, Remedy'},
+  {d:'d4',q:'What are professionalism and communication standards?',a:'Active listening: take notes, do not interrupt, restate issue to confirm understanding\nClear communication: avoid jargon with end users, tailor explanation to their level\nSet expectations: give realistic timelines, update user on progress\nFollow up: confirm issue is resolved, check user satisfaction\nPrivacy: handle all user data per policy, never share without authorization\nEthics: access only what is needed, report suspicious activity\nPunctuality: if late, contact customer in advance\nProfessional appearance: match environment dress code'},
+  {d:'d4',q:'What are incident response procedures?',a:'Order: Identify > Contain > Eradicate > Recover > Document\nMemory: I Can Eat Raw Dumplings\n\nIdentify: confirm incident, determine scope\nContain: isolate affected systems, disconnect from network (do NOT power off - preserve RAM evidence)\nEradicate: remove malware, close vulnerability\nRecover: restore from clean backup, patch, re-enable services\nDocument: full incident report, chain of custody, lessons learned, management notification\n\nForensics: preserve evidence - disk images, memory dumps, logs'},
+  {d:'d4',q:'What are asset management best practices?',a:'Asset tags: barcode or RFID labels on all hardware\nAsset database: make, model, serial, purchase date, warranty, location, assigned user\nSoftware license tracking: seats purchased vs deployed, audit regularly\nBaseline configuration: documented known-good state for all systems\nEOL (End of Life) tracking: plan replacements before vendor support ends\nChain of custody: documented record of all device/evidence possession\nSecure disposal: certificate of destruction required for drives with sensitive data'},
+  {d:'d4',q:'What are environmental controls for server rooms?',a:'Temperature: 65-75 deg F (18-24 deg C)\nHumidity: 40-60% relative humidity (too low = ESD risk, too high = condensation)\nHot/cold aisle containment: cold air in front of rack, hot air out rear, alternating rows\nUPS (Uninterruptible Power Supply): battery backup for short outages + surge suppression\nGenerator: extended outage coverage, requires fuel and maintenance schedule\nPDU (Power Distribution Unit): distributes and monitors power to rack equipment\nFire suppression: clean agent (FM-200/Inergen), not water or CO2 in occupied spaces'},
+];
+
+const QZ=[
+  {d:'d2',q:'A user receives an urgent email claiming to be from "IT Support" with a link to reset their password. The link leads to a site that looks identical to the company portal. What type of attack is this?',opts:['Vishing','Spear phishing','Shoulder surfing','Tailgating'],ans:1,exp:'Spear phishing is targeted phishing aimed at a specific individual or organisation, using specific details to make the request seem legitimate. Generic phishing casts a wide net. Vishing is voice-based. This is spear phishing because it targets a company employee specifically.'},
+  {d:'d2',q:'A company is decommissioning SSDs containing confidential HR data. Which data destruction method is completely ineffective for SSDs?',opts:['Physical shredding','ATA Secure Erase','Degaussing','Encryption then wiping'],ans:2,exp:'Degaussing uses powerful magnetic fields to erase magnetically-stored data. SSDs store data in NAND flash (electrically), so magnetic fields have zero effect. For SSDs: use ATA Secure Erase, manufacturer tools, encryption + wipe, or physical destruction.'},
+  {d:'d1',q:'A Windows 10 workstation cannot join a domain. The OS edition is confirmed as Windows 10 Home. What is the correct solution?',opts:['Upgrade to Windows 10 Pro','Install the Active Directory agent','Enable domain join in Local Group Policy','Add the domain in Network Settings'],ans:0,exp:'Domain join requires Windows 10/11 Pro, Enterprise, or Education. Home edition does NOT support domain join, gpedit.msc, BitLocker, or Hyper-V. The only fix is upgrading the edition.'},
+  {d:'d3',q:'A user boots their PC and gets "Operating System not found." The disk is confirmed healthy. What is the FIRST command to run from WinRE?',opts:['sfc /scannow','bootrec /fixmbr','chkdsk /r','diskpart then clean'],ans:1,exp:'A missing OS error typically indicates a corrupted MBR. bootrec /fixmbr rewrites the MBR without affecting data. Run in order: /fixmbr, /fixboot, /rebuildbcd. Never run diskpart clean without a backup - it wipes the entire disk.'},
+  {d:'d4',q:'Per change management best practice, what must be prepared BEFORE implementing a change to a production server?',opts:['End-user notification only','A rollback plan','A new full backup of all servers','CAB approval email'],ans:1,exp:'A rollback plan is mandatory before implementation - it defines exactly how to reverse the change if something goes wrong. CAB approval happens earlier in the process. A rollback plan must be ready and tested before the change window opens.'},
+  {d:'d2',q:'Which wireless standard uses SAE (Simultaneous Authentication of Equals) to eliminate offline dictionary attacks?',opts:['WPA2-AES','WEP','WPA-TKIP','WPA3'],ans:3,exp:'WPA3 replaced PSK with SAE, which eliminates offline dictionary attacks and provides forward secrecy. WPA2 used the 4-way handshake vulnerable to KRACK. WEP is completely broken. WPA-TKIP is deprecated. WPA3 is the correct modern answer.'},
+  {d:'d3',q:'A technician runs sfc /scannow and gets "Windows Resource Protection found corrupt files but was unable to fix some of them." What should they do NEXT?',opts:['Run chkdsk /r','Run dism /online /cleanup-image /restorehealth then retry sfc','Reinstall Windows','Boot to Safe Mode and retry sfc'],ans:1,exp:'When SFC cannot fix files, the Windows component store (what SFC uses as its repair source) is itself corrupt. Run DISM /restorehealth first to repair the component store from Windows Update, then re-run sfc /scannow. Always DISM before SFC when SFC fails.'},
+  {d:'d2',q:'A user reports their browser redirects to an unfamiliar search engine after every restart, even after manually changing it back. What malware type is MOST likely?',opts:['Ransomware','Rootkit','Browser hijacker (adware/spyware)','Worm'],ans:2,exp:'Browser hijackers modify browser settings including search engine, homepage, and new tab page. They persist through registry Run keys, browser extensions, or DNS settings. Ransomware encrypts files. Rootkits hide at OS level. Worms spread across networks.'},
+  {d:'d1',q:'A technician needs to convert a Windows 10 system disk from MBR to GPT to support Windows 11. Which command does this without data loss?',opts:['diskpart then convert gpt','mbr2gpt /convert /allowFullOS','format /fs:gpt','bootrec /rebuildbcd'],ans:1,exp:'mbr2gpt /convert /allowFullOS converts a system disk from MBR to GPT without data loss and while Windows is running. diskpart "convert gpt" DESTROYS all data on the disk. This tool is specifically designed for in-place conversion for Windows 11 compatibility.'},
+  {d:'d4',q:'A company uses incremental backups daily with a full backup on Sunday. A failure occurs Wednesday afternoon. Which backup sets are needed to fully restore?',opts:['Sunday full only','Sunday full + Monday + Tuesday + Wednesday incrementals','Sunday full + Wednesday differential only','Wednesday incremental only'],ans:1,exp:'Incremental backups capture changes since the LAST backup of ANY type. To restore Wednesday: Sunday full + Monday incremental + Tuesday incremental + Wednesday incremental. This is why incremental restore is slower than differential (which only needs Sunday full + latest differential).'},
+  {d:'d2',q:'Which principle states that users should receive only the minimum permissions needed to perform their job?',opts:['Separation of duties','Least privilege','Zero trust','Need-to-know'],ans:1,exp:'Least privilege (also called Principle of Least Authority) means giving users only what they need for their specific job - nothing more. Reduces attack surface and limits blast radius of compromised accounts. Separation of duties means no single person can complete a sensitive transaction alone. Need-to-know is about information access specifically.'},
+  {d:'d3',q:'After installing a new graphics driver a workstation crashes with a BSOD on every boot. The system cannot complete startup. What is the BEST first recovery option?',opts:['Reinstall Windows','Run bootrec /rebuildbcd','Boot to Safe Mode and roll back the driver','Run sfc /scannow from WinRE'],ans:2,exp:'Safe Mode loads minimal drivers, so the problematic graphics driver will NOT load. From Safe Mode: Device Manager > Display Adapters > right-click > Properties > Driver tab > Roll Back Driver. This is the least disruptive fix that directly addresses the root cause.'},
+  {d:'d4',q:'A technician makes an emergency firewall rule change to stop an active attack. Which change management type applies and what must happen NEXT?',opts:['Standard change - document within 30 days','Emergency change - implement immediately then document and get retroactive approval ASAP','Normal change - submit to CAB before implementation','Emergency changes need no documentation'],ans:1,exp:'Emergency changes bypass normal CAB approval to address critical situations. However, they MUST be documented and retroactively approved as quickly as possible after the emergency is resolved. Skipping documentation is a compliance violation and creates liability.'},
+  {d:'d2',q:'An attacker sets up a Wi-Fi access point with the same SSID as a coffee shop network and a stronger signal. Users auto-connect and the attacker captures their unencrypted traffic. What attack is this?',opts:['WPS brute force','Evil twin attack','Deauthentication flood','KRACK attack'],ans:1,exp:'An evil twin is a rogue AP mimicking a legitimate network. Users connect unknowingly, allowing traffic interception. Prevention: use HTTPS everywhere, VPN, verify SSL certificates, disable auto-connect to open Wi-Fi. WPS brute force targets the router PIN. KRACK targets WPA2 handshake.'},
+  {d:'d1',q:'A user cannot access a shared folder they previously had access to. Their account shows correct group membership. NTFS allows Full Control. Share permission is set to Read. What is their effective permission over the network?',opts:['Full Control','Modify','Read','No Access'],ans:2,exp:'When NTFS and Share permissions both apply (network access), the most restrictive combination wins. NTFS=Full Control, Share=Read -> effective permission is Read. NTFS applies locally AND over network; Share applies ONLY over network. Explicit Deny always overrides Allow regardless.'},
+  {d:'d3',q:'A user\'s Windows PC shows CPU at 100% with svchost.exe using 80%. What should the technician do FIRST?',opts:['End svchost.exe immediately','Use tasklist /svc to identify which service runs under that svchost','Run sfc /scannow','Reinstall Windows'],ans:1,exp:'svchost.exe is a legitimate Windows host process for multiple services. Multiple instances are normal. Use tasklist /svc or right-click in Task Manager > "Go to service(s)" to identify which service is consuming CPU. Could be Windows Update, AV scan, or malware. Never kill svchost blindly - it can crash the system.'},
+  {d:'d2',q:'A laptop containing customer data is lost at an airport. BitLocker was not enabled. The drive is removed and connected to another PC. What happens?',opts:['NTFS permissions prevent access','Windows Hello blocks access','All data is immediately readable','TPM blocks access without PIN'],ans:2,exp:'Without full-disk encryption (BitLocker), any data on the drive is readable when the drive is connected to another machine. NTFS permissions and Windows Hello only work when the original OS is running. This is precisely why BitLocker exists - it makes the data unreadable without the recovery key/TPM even if the drive is removed.'},
+  {d:'d4',q:'During incident response, a technician discovers ransomware actively encrypting files. What is the FIRST action?',opts:['Run anti-malware to eradicate','Document all symptoms first','Contain - immediately isolate from network','Disable System Restore'],ans:2,exp:'Contain is the immediate priority - disconnect from network to stop spread to other machines and stop C&C communication. Do NOT power off (RAM contains forensic evidence). Do NOT attempt eradication first. Incident response order: Identify > CONTAIN > Eradicate > Recover > Document.'},
+  {d:'d3',q:'A technician must remove malware from a PC. After identifying and quarantining the system, what is the NEXT step per CompTIA procedure?',opts:['Boot to Safe Mode immediately','Run antivirus scans','Disable System Restore','Educate the user'],ans:2,exp:'CompTIA malware removal order: 1-Identify/quarantine, 2-Disable System Restore, 3-Boot to Safe Mode or bootable AV, 4-Run scans, 5-Remove malware, 6-Run updates, 7-Re-enable System Restore, 8-Create clean restore point, 9-Educate user, 10-Document. Disabling System Restore comes before scanning to prevent malware reinstalling itself via restore points.'},
+  {d:'d4',q:'A company\'s RPO is 4 hours. What does this mean for backup scheduling?',opts:['Systems must be restored within 4 hours of failure','Backups must run at least every 4 hours','4 hours of data may be permanently lost before backups fail','Backup media must be stored 4 hours offsite'],ans:1,exp:'RPO (Recovery Point Objective) is the maximum acceptable data loss measured in time. An RPO of 4 hours means backups must run at least every 4 hours, because if a failure occurs, you can only afford to lose at most 4 hours of data. RTO is about recovery TIME (how long systems can be down), not data loss.'},
+  {d:'d2',q:'A company deploys MDM to manage employee smartphones. An employee resigns and refuses to return their device. What MDM action should be taken?',opts:['Request the device be returned physically','Disable the MDM agent only','Issue a remote wipe to erase all corporate data','Change the employee\'s email password'],ans:2,exp:'Remote wipe via MDM is the correct action to erase corporate data from a lost or uncooperative device. On a BYOD device, many MDM solutions support selective wipe (corporate data only) vs full wipe (entire device). This is a key MDM capability. Simply disabling the agent or changing passwords does not remove existing data on the device.'},
+  {d:'d3',q:'A user reports that after a Windows Update, their PC takes 45 minutes to boot. Which tool shows a timeline of application crashes and system events that changed after the update?',opts:['Task Manager','Reliability Monitor','Device Manager','System Configuration (msconfig)'],ans:1,exp:'Reliability Monitor (perfmon /rel or search "View reliability history") shows a timeline graph of system stability with crash events, application failures, and Windows Updates marked on the same timeline. This makes it easy to correlate problems with specific update installations. Task Manager shows current performance, not history.'},
+  {d:'d2',q:'A technician receives a call from someone claiming to be from "Microsoft Support" saying the user\'s PC is sending error reports and they need remote access to fix it. What type of attack is this?',opts:['Phishing','Vishing','Impersonation/tech support scam','Tailgating'],ans:2,exp:'This is a tech support scam using impersonation. The attacker claims to be legitimate support to gain remote access. Microsoft does NOT proactively call users about computer errors. The correct action: hang up, do not grant access, report to IT security. Vishing is also correct but impersonation is the more specific descriptor here.'},
+  {d:'d1',q:'A macOS user cannot open an app after downloading it from the internet. The error says the app cannot be opened because it is from an unidentified developer. What setting controls this?',opts:['FileVault encryption settings','Firewall app permissions','Gatekeeper settings in Security and Privacy','Terminal chmod permissions'],ans:2,exp:'Gatekeeper in macOS Security and Privacy preferences controls which apps can run based on their source: App Store only, App Store and identified developers, or anywhere. Apps downloaded from the internet must be code-signed by an identified Apple developer. Right-click > Open > Open anyway can bypass Gatekeeper for a specific app.'},
+  {d:'d4',q:'A technician is disposing of old laser toner cartridges. What is the correct disposal method?',opts:['Throw in regular trash','Pour remaining toner down the drain','Return to manufacturer recycling program or drop at office supply store','Incinerate in a facility incinerator'],ans:2,exp:'Toner cartridges contain chemical compounds that are harmful to the environment. Manufacturer recycling programs (HP, Brother, Canon, etc.) or office supply store drop-off (Staples, Office Depot) are the correct disposal methods. NEVER inhale loose toner particles. NEVER pour chemicals down a drain. This is an OSHA and EPA compliance requirement.'},
+  {d:'d3',q:'A user\'s Android phone shows "insufficient storage" but the storage settings show 20GB free. Apps are failing to install. What is the MOST likely cause?',opts:['The OS is corrupt and needs factory reset','The SD card is failing','Cached app data is filling internal storage despite showing free space','The Google Play Store account is suspended'],ans:2,exp:'On Android, app cache can accumulate significantly and cause installation failures even when storage shows as available - this is because the system partition and app data partition may be full while internal storage appears free. Solution: Settings > Apps > select individual apps > Clear Cache, or Settings > Storage > Cached Data > Clear cached data.'},
+  {d:'d2',q:'Which type of malware specifically replicates across a network to other machines without requiring any user interaction?',opts:['Virus','Trojan','Worm','Ransomware'],ans:2,exp:'A worm self-replicates across networks exploiting vulnerabilities, with NO user interaction required. A virus requires a user to execute an infected file. A Trojan disguises itself as legitimate software but does not self-replicate. Ransomware encrypts data but is a payload, not a propagation mechanism. WannaCry was a famous worm that spread via EternalBlue (SMB vulnerability).'},
+  {d:'d4',q:'A technician documents a network change but forgets to update the network diagram. What type of documentation was missed?',opts:['SOP (Standard Operating Procedure)','Asset inventory','Network diagram (logical/physical)','Incident report'],ans:2,exp:'Network diagrams (both logical showing IP addressing and topology, and physical showing cable runs and rack layouts) must be updated whenever network changes are made. Outdated diagrams are actively harmful - they mislead future troubleshooting. This is a core operational procedures requirement in 220-1202.'},
+  {d:'d1',q:'A Windows 11 PC fails to boot after enabling Secure Boot in UEFI. The disk is MBR. What is the root cause?',opts:['Secure Boot requires a TPM chip','Secure Boot requires GPT partition scheme','Secure Boot requires 64-bit Windows','Secure Boot requires a domain account'],ans:1,exp:'Secure Boot requires GPT partition scheme and UEFI firmware. MBR is a legacy format associated with BIOS/Legacy boot mode. When Secure Boot is enabled with an MBR disk, the system cannot boot. Fix: convert the disk from MBR to GPT using mbr2gpt /convert /allowFullOS before enabling Secure Boot.'},
+];
+
+const REF={
+  d1:[
+    {title:'Windows Editions',rows:[
+      ['Home','No BitLocker, no domain, no gpedit, no RDP host, no Hyper-V'],
+      ['Pro','+ BitLocker, domain join, gpedit.msc, RDP host, Hyper-V'],
+      ['Pro for Workstations','+ ReFS, persistent memory, 4 CPUs, 6TB RAM'],
+      ['Enterprise','+ AppLocker, DirectAccess, volume licensing, advanced security'],
+      ['Win11 requirements','UEFI + TPM 2.0 + 64-bit CPU + 4GB RAM + 64GB storage + Secure Boot'],
+    ]},
+    {title:'Filesystem Types',rows:[
+      ['NTFS','Windows default, permissions, journaling, EFS encryption, large files'],
+      ['FAT32','Cross-platform, max 4GB per file, no permissions'],
+      ['exFAT','Flash drives, large files, cross-platform, no journaling'],
+      ['ReFS','Resilient FS, data integrity, Pro for Workstations only'],
+      ['ext3/ext4','Linux native, ext4 is default on most distros'],
+      ['APFS','macOS/iOS, SSD-optimized, snapshots, encryption built-in'],
+    ]},
+    {title:'Key Admin Tools (Run Commands)',rows:[
+      ['taskmgr','Task Manager: processes, performance, startup, users'],
+      ['eventvwr.msc','Event Viewer: Application, Security, System, Setup logs'],
+      ['diskmgmt.msc','Disk Management: partition, format, assign letters'],
+      ['devmgmt.msc','Device Manager: drivers, hardware status, update drivers'],
+      ['services.msc','Services: start/stop/configure all Windows services'],
+      ['msconfig','System Configuration: boot, startup, services, safe mode'],
+      ['regedit','Registry Editor: 5 hives HKLM HKCU HKCR HKU HKCC'],
+      ['secpol.msc','Local Security Policy: password, lockout, audit policies'],
+      ['gpedit.msc','Local Group Policy (Pro+ only)'],
+      ['lusrmgr.msc','Local Users and Groups management'],
+      ['compmgmt.msc','Computer Management: all tools in one console'],
+    ]},
+    {title:'Event Viewer Key IDs',rows:[
+      ['4624','Successful login'],
+      ['4625','Failed login - watch for brute force patterns'],
+      ['4634','User logoff'],
+      ['4648','Login with explicit credentials (runas)'],
+      ['4720','User account created'],
+      ['4740','Account locked out'],
+      ['7045','New service installed - possible malware persistence'],
+      ['41','Kernel power event - unexpected shutdown/BSOD'],
+      ['6008','Unexpected shutdown logged on next boot'],
+    ]},
+  ],
+  d2:[
+    {title:'Malware Types',rows:[
+      ['Virus','Attaches to files, needs USER EXECUTION to spread'],
+      ['Worm','Self-replicates via network, NO user action needed'],
+      ['Trojan','Disguised as legit software, creates backdoors'],
+      ['Ransomware','Encrypts files, demands payment (e.g. WannaCry, CryptoLocker)'],
+      ['Rootkit','Hides in OS kernel, evades AV, very hard to detect/remove'],
+      ['Spyware/Keylogger','Silently steals data, records every keystroke'],
+      ['Adware','Unwanted ads, often bundled with free software'],
+      ['Fileless','Lives in RAM/registry only, no disk footprint, evades file AV'],
+      ['Botnet','Network of infected machines controlled via C&C server'],
+      ['Cryptojacker','Uses victim CPU to mine cryptocurrency without consent'],
+    ]},
+    {title:'Wireless Security',rows:[
+      ['WEP','24-bit IV + RC4, BROKEN, crackable in minutes, never use'],
+      ['WPA-TKIP','Improved IV, still RC4, DEPRECATED, not acceptable'],
+      ['WPA2-AES/CCMP','Current standard, AES-128, KRACK vuln exists (patch it)'],
+      ['WPA3-SAE','Latest, SAE replaces PSK, no offline dictionary attacks, forward secrecy'],
+      ['WPS PIN','Brute-forceable design flaw, DISABLE WPS in router settings always'],
+    ]},
+    {title:'Ports Reference',rows:[
+      ['20/21','FTP (data/control) - unencrypted, use SFTP instead'],
+      ['22','SSH - encrypted shell, SFTP, SCP'],
+      ['23','Telnet - UNENCRYPTED - never use in production'],
+      ['25','SMTP - send email between servers'],
+      ['53','DNS - UDP for queries, TCP for zone transfers'],
+      ['67/68','DHCP server/client'],
+      ['80','HTTP - unencrypted web'],
+      ['88','Kerberos - AD ticket-based authentication'],
+      ['110','POP3 - receive email, downloads and deletes from server'],
+      ['143','IMAP - receive email, keeps on server, multi-device sync'],
+      ['389','LDAP - directory services, AD queries (unencrypted)'],
+      ['443','HTTPS - encrypted web via TLS'],
+      ['445','SMB - Windows file sharing, direct host-to-host'],
+      ['636','LDAPS - LDAP over TLS (encrypted)'],
+      ['1812/1813','RADIUS - authentication for Wi-Fi/VPN'],
+      ['3389','RDP - Windows remote desktop'],
+      ['5900','VNC - remote screen sharing (NOT encrypted by default)'],
+    ]},
+    {title:'Encryption Reference',rows:[
+      ['AES','Symmetric, 128/256-bit, industry standard, BitLocker, WPA2'],
+      ['RSA','Asymmetric, 2048+ bit keys, TLS, certificates, signing'],
+      ['DES/3DES','Symmetric, legacy, DES 56-bit broken, 3DES deprecated'],
+      ['SHA-256','Hashing ONLY, cannot be reversed, file integrity'],
+      ['MD5','Hashing, weak for security, checksums only'],
+      ['ECC','Asymmetric, smaller keys than RSA, same security, mobile TLS'],
+      ['BitLocker','Windows FDE, requires TPM 1.2+, Pro/Enterprise/Education only'],
+      ['EFS','File-level encryption, NTFS only, tied to user account'],
+    ]},
+  ],
+  d3:[
+    {title:'Malware Removal - 10 Official Steps',rows:[
+      ['1','Investigate and verify malware symptoms'],
+      ['2','Quarantine - disconnect from network (do NOT power off)'],
+      ['3','Disable System Restore'],
+      ['4','Boot to Safe Mode or bootable AV disk'],
+      ['5','Run anti-malware scans (multiple tools)'],
+      ['6','Remove all identified malware'],
+      ['7','Run OS/app updates, schedule regular scans'],
+      ['8','Re-enable System Restore, create clean restore point'],
+      ['9','Educate the end user'],
+      ['10','Document everything - incident report, lessons learned'],
+    ]},
+    {title:'Windows Recovery Tools',rows:[
+      ['sfc /scannow','Scan and repair corrupt system files (run as Admin)'],
+      ['dism /restorehealth','Repair Windows image via Windows Update - run BEFORE sfc if image corrupt'],
+      ['chkdsk /f /r','Fix filesystem errors (/f) and scan bad sectors (/r)'],
+      ['bootrec /fixmbr','Rewrite Master Boot Record'],
+      ['bootrec /fixboot','Rewrite active partition boot sector'],
+      ['bootrec /rebuildbcd','Rebuild Boot Configuration Data - fixes missing OS in boot menu'],
+      ['System Restore','Roll back registry, drivers, system files - no personal file loss'],
+      ['Startup Repair','WinRE automated fix for common boot issues'],
+      ['Reset this PC','Keep files or remove everything reinstall - in WinRE or Settings'],
+    ]},
+    {title:'BSOD Stop Codes',rows:[
+      ['0x0000007B','INACCESSIBLE_BOOT_DEVICE - controller driver or wrong boot disk'],
+      ['0x00000024','NTFS_FILE_SYSTEM - NTFS corruption, run chkdsk'],
+      ['0x0000007E','SYSTEM_THREAD_EXCEPTION - driver error'],
+      ['0xC000021A','Windows logon failure, corrupt SAM or SYSTEM hive'],
+      ['0x00000050','PAGE_FAULT_IN_NONPAGED_AREA - bad RAM or driver'],
+    ]},
+    {title:'Hypervisors',rows:[
+      ['Type 1 (bare-metal)','Runs on hardware directly: VMware ESXi, Hyper-V, Xen'],
+      ['Type 2 (hosted)','Runs on OS: VirtualBox, VMware Workstation, Parallels'],
+      ['VM snapshot','Point-in-time capture, instant rollback, use before changes'],
+      ['VM escape','Malware breaks out of VM to host - critical security risk'],
+    ]},
+  ],
+  d4:[
+    {title:'Backup Types',rows:[
+      ['Full','All data, slowest backup, fastest restore, most storage'],
+      ['Incremental','Changes since last backup (any). Fastest backup, slowest restore.'],
+      ['Differential','Changes since last full. Faster restore than incremental.'],
+      ['Snapshot','Point-in-time, used in virtualization'],
+      ['3-2-1 Rule','3 copies, 2 media types, 1 offsite or cloud'],
+      ['RTO','Max acceptable downtime before restore must complete'],
+      ['RPO','Max acceptable data loss = how often to back up'],
+      ['MTTR','Mean Time To Repair - lower is better'],
+      ['MTBF','Mean Time Between Failures - higher is more reliable'],
+    ]},
+    {title:'Change Management Steps',rows:[
+      ['1 Request','Scope, risk, rollback plan, business justification'],
+      ['2 Review','CAB evaluates risk and impact'],
+      ['3 Approve','Authorized sign-off'],
+      ['4 Test','Implement in staging/dev first'],
+      ['5 Implement','Deploy in maintenance window with rollback plan ready'],
+      ['6 Verify','Confirm success, test functionality'],
+      ['7 Document','Record results, config changes, lessons learned'],
+      ['Standard','Pre-approved, routine, low risk'],
+      ['Normal','Requires CAB approval and planning'],
+      ['Emergency','Implement immediately, retroactive approval ASAP'],
+    ]},
+    {title:'Physical Security Controls',rows:[
+      ['Badge/key card','Controlled entry, full audit trail'],
+      ['Man-trap','Two-door airlock, prevents tailgating'],
+      ['CCTV','Deterrent and evidence'],
+      ['Cable lock','Kensington lock for laptops'],
+      ['Asset tags','Barcode/RFID hardware tracking'],
+      ['Clean desk policy','Sensitive info locked away when not in use'],
+      ['Privacy screen','Prevents shoulder surfing'],
+    ]},
+    {title:'Safety and Disposal',rows:[
+      ['ESD wrist strap','Required when handling PCBs, RAM, CPUs'],
+      ['Anti-static bag','Store/ship sensitive components'],
+      ['LOTO','Lockout/tagout before working on powered equipment'],
+      ['Class C fire','Electrical: CO2, dry chemical, or clean agent ONLY - never water'],
+      ['CRT monitors','Contain lead, certified e-waste recycler required'],
+      ['Batteries (all types)','NEVER landfill, recycling centres only'],
+      ['Toner cartridges','Manufacturer recycling programs, never inhale toner'],
+      ['SDS (MSDS)','Safety Data Sheet, OSHA required for any chemical on-site'],
+      ['Degaussing','Erases HDDs and tapes - DOES NOT work on SSDs'],
+      ['SSD destruction','ATA Secure Erase, manufacturer tool, or physical shredding'],
+    ]},
+  ],
+};
+
+const CLI_DATA=[
+  // NAVIGATION
+  {s:'Navigation - Objective 1.2',cat:'nav',sh:'cmd',cmd:'cd',syn:'cd C:\\Users\\Admin',w:'Change to specified directory',n:'cd .. = up one level, cd \\ = root drive',nt:'tip'},
+  {s:'',cat:'nav',sh:'cmd',cmd:'cd /d',syn:'cd /d D:\\Folder',w:'Change directory AND switch drive in one command',n:'Without /d you cannot cross drives with cd',nt:'tip'},
+  {s:'',cat:'nav',sh:'cmd',cmd:'dir',syn:'dir',w:'List files and folders in current directory',n:'',nt:''},
+  {s:'',cat:'nav',sh:'cmd',cmd:'dir /a',syn:'dir /a',w:'Show ALL files including hidden and system files',n:'',nt:''},
+  {s:'',cat:'nav',sh:'cmd',cmd:'dir /s',syn:'dir /s *.log',w:'Recursive search from current folder down',n:'',nt:''},
+  {s:'',cat:'nav',sh:'cmd',cmd:'md / mkdir',syn:'md NewFolder',w:'Create a new directory',n:'md and mkdir are identical commands',nt:''},
+  {s:'',cat:'nav',sh:'cmd',cmd:'rmdir / rd',syn:'rmdir /s /q OldFolder',w:'Remove directory - /s removes contents, /q no prompt',n:'Cannot delete non-empty folder without /s',nt:'warn'},
+  {s:'',cat:'nav',sh:'cmd',cmd:'D: E: etc',syn:'D:',w:'Switch to a different drive',n:'Then use cd to navigate within it',nt:''},
+  // NETWORKING
+  {s:'Networking - Objective 1.2',cat:'net',sh:'cmd',cmd:'ipconfig',syn:'ipconfig',w:'Show IP, subnet mask, default gateway for all adapters',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'ipconfig /all',syn:'ipconfig /all',w:'Full detail: MAC, DHCP server, DNS servers, lease info',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'ipconfig /release',syn:'ipconfig /release',w:'Drop current DHCP lease',n:'169.254.x.x = APIPA = DHCP server unreachable',nt:'tip'},
+  {s:'',cat:'net',sh:'cmd',cmd:'ipconfig /renew',syn:'ipconfig /renew',w:'Request new IP from DHCP server',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'ipconfig /flushdns',syn:'ipconfig /flushdns',w:'Clear local DNS resolver cache - fixes stale DNS',n:'',nt:'tip'},
+  {s:'',cat:'net',sh:'cmd',cmd:'ping',syn:'ping 8.8.8.8',w:'Send ICMP echo - test reachability and measure RTT',n:'Order: ping 127.0.0.1 > gateway > 8.8.8.8 > domain name',nt:'tip'},
+  {s:'',cat:'net',sh:'cmd',cmd:'ping -t',syn:'ping -t 8.8.8.8',w:'Continuous ping until Ctrl+C - spot intermittent loss',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'ping -n',syn:'ping -n 10 192.168.1.1',w:'Send exactly N pings',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'hostname',syn:'hostname',w:'Display the local computer name',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'tracert',syn:'tracert 8.8.8.8',w:'Show every hop to destination with latency',n:'Use -d to skip DNS lookups and speed up output',nt:'tip'},
+  {s:'',cat:'net',sh:'cmd',cmd:'netstat -a',syn:'netstat -a',w:'All active connections and listening ports',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'netstat -n',syn:'netstat -n',w:'Active connections with numerical IPs, no DNS lookup',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'netstat -b',syn:'netstat -b',w:'Show which executable owns each connection (Admin)',n:'Unexpected LISTENING ports = possible malware',nt:'warn'},
+  {s:'',cat:'net',sh:'cmd',cmd:'nslookup',syn:'nslookup google.com',w:'Resolve domain to IP via default DNS server',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'nslookup (server)',syn:'nslookup google.com 8.8.8.8',w:'Query a specific DNS server directly',n:'If this works but ping by name fails = OS-level DNS issue',nt:'tip'},
+  {s:'',cat:'net',sh:'cmd',cmd:'net use',syn:'net use Z: \\\\server\\share',w:'Map network share to drive letter Z:',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'net use /user',syn:'net use Z: \\\\server\\share /user:domain\\user pass',w:'Map drive with specific credentials',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'net use /delete',syn:'net use Z: /delete',w:'Disconnect mapped drive. * disconnects all.',n:'',nt:''},
+  {s:'',cat:'net',sh:'cmd',cmd:'pathping',syn:'pathping 8.8.8.8',w:'Combines tracert + ping - shows latency AND packet loss per hop',n:'Phase 1: route map. Phase 2: loss stats. Takes ~5 mins.',nt:'tip'},
+  // DISK
+  {s:'Disk and System - Objective 1.2',cat:'disk',sh:'cmd',cmd:'chkdsk',syn:'chkdsk C:',w:'Check disk for filesystem errors, read-only report',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'chkdsk /f',syn:'chkdsk C: /f',w:'Fix filesystem errors, schedules reboot if drive in use',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'chkdsk /r',syn:'chkdsk C: /r',w:'Scan bad sectors + recover readable data (implies /f)',n:'Slow on large drives, run overnight',nt:'tip'},
+  {s:'',cat:'disk',sh:'cmd',cmd:'format',syn:'format D: /fs:NTFS /q',w:'Quick-format volume as NTFS - destroys all data on volume',n:'Cannot format active system drive (C:)',nt:'warn'},
+  {s:'',cat:'disk',sh:'cmd',cmd:'diskpart',syn:'diskpart',w:'Launch interactive disk partitioning shell',n:'Type help inside for all subcommands',nt:'tip'},
+  {s:'',cat:'disk',sh:'cmd',cmd:'list disk',syn:'list disk',w:'(diskpart) Show all physical disks',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'select disk',syn:'select disk 0',w:'(diskpart) Target disk 0 for all following commands',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'clean',syn:'clean',w:'(diskpart) WIPE selected disk - removes ALL partitions and data',n:'IRREVERSIBLE - verify correct disk selected first',nt:'warn'},
+  {s:'',cat:'disk',sh:'cmd',cmd:'create partition',syn:'create partition primary',w:'(diskpart) Create primary partition from available space',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'assign letter',syn:'assign letter=E',w:'(diskpart) Assign drive letter E to selected partition',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'active',syn:'active',w:'(diskpart) Mark partition as bootable, MBR drives only',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'list volume',syn:'list volume',w:'(diskpart) Show all volumes across all disks',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'sfc /scannow',syn:'sfc /scannow',w:'Scan and repair corrupt Windows system files',n:'Run as Admin. Log: C:\\Windows\\Logs\\CBS\\CBS.log',nt:'tip'},
+  {s:'',cat:'disk',sh:'cmd',cmd:'dism /checkhealth',syn:'dism /online /cleanup-image /checkhealth',w:'Quick check if Windows image is flagged corrupt',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'dism /restorehealth',syn:'dism /online /cleanup-image /restorehealth',w:'Repair Windows image via Windows Update',n:'Run DISM BEFORE sfc when sfc cannot fix files',nt:'tip'},
+  {s:'',cat:'disk',sh:'cmd',cmd:'copy',syn:'copy C:\\file.txt D:\\backup\\',w:'Copy one or more files to destination',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'xcopy',syn:'xcopy C:\\Src D:\\Dest /s /e /h',w:'Copy with subdirs /s, empty dirs /e, hidden files /h',n:'',nt:''},
+  {s:'',cat:'disk',sh:'cmd',cmd:'robocopy',syn:'robocopy C:\\Src D:\\Dest /e',w:'Robust copy, retries failures, copies all subdirs including empty',n:'Preferred over xcopy for large migrations',nt:'tip'},
+  // SYSTEM
+  {s:'',cat:'sys',sh:'cmd',cmd:'shutdown /s',syn:'shutdown /s /t 0',w:'Immediate shutdown',n:'',nt:''},
+  {s:'',cat:'sys',sh:'cmd',cmd:'shutdown /r',syn:'shutdown /r /t 0',w:'Immediate restart',n:'',nt:''},
+  {s:'',cat:'sys',sh:'cmd',cmd:'shutdown /a',syn:'shutdown /a',w:'Abort pending shutdown before timer expires',n:'',nt:''},
+  {s:'',cat:'sys',sh:'cmd',cmd:'gpupdate',syn:'gpupdate /force',w:'Force reapply all Group Policy settings immediately',n:'Domain-joined machines only',nt:'tip'},
+  {s:'',cat:'sys',sh:'cmd',cmd:'gpresult',syn:'gpresult /r',w:'Show resultant Group Policy for current user and computer',n:'',nt:''},
+  {s:'',cat:'sys',sh:'cmd',cmd:'taskkill /im',syn:'taskkill /im notepad.exe /f',w:'Force-kill a process by image name',n:'',nt:''},
+  {s:'',cat:'sys',sh:'cmd',cmd:'taskkill /pid',syn:'taskkill /pid 1234 /f',w:'Force-kill process by its PID number',n:'Find PID in Task Manager > Details tab',nt:'tip'},
+  {s:'',cat:'sys',sh:'cmd',cmd:'winver',syn:'winver',w:'Shows Windows version and build number',n:'Confirms exact OS version and patch level',nt:'tip'},
+  {s:'',cat:'sys',sh:'cmd',cmd:'[cmd] /?',syn:'ipconfig /?',w:'Built-in help for any command - all flags and syntax',n:'Works with every CMD command',nt:'tip'},
+  {s:'',cat:'sys',sh:'cmd',cmd:'net user',syn:'net user',w:'List all local user accounts',n:'',nt:''},
+  {s:'',cat:'sys',sh:'cmd',cmd:'net user /add',syn:'net user username P@ss /add',w:'Create new local user account',n:'',nt:''},
+  {s:'',cat:'sys',sh:'cmd',cmd:'net user /delete',syn:'net user username /delete',w:'Delete a local user account',n:'',nt:''},
+  {s:'',cat:'sys',sh:'cmd',cmd:'net user /active',syn:'net user username /active:no',w:'Disable user account without deleting it',n:'',nt:''},
+  // LINUX
+  {s:'Linux - Objective 1.11',cat:'linux',sh:'bash',cmd:'ls',syn:'ls -la',w:'List ALL files including hidden, with permissions and sizes',n:'Hidden files start with a dot (e.g. .bashrc)',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'pwd',syn:'pwd',w:'Print current working directory full path',n:'',nt:''},
+  {s:'',cat:'linux',sh:'bash',cmd:'mv',syn:'mv file.txt /home/user/',w:'Move file. Also used to rename: mv old.txt new.txt',n:'',nt:''},
+  {s:'',cat:'linux',sh:'bash',cmd:'cp',syn:'cp -r /folder /backup/',w:'Copy file or directory (-r for recursive)',n:'',nt:''},
+  {s:'',cat:'linux',sh:'bash',cmd:'rm',syn:'rm file.txt',w:'Delete file permanently, NO recycle bin',n:'rm -rf removes directories forcefully and recursively',nt:'warn'},
+  {s:'',cat:'linux',sh:'bash',cmd:'chmod',syn:'chmod 755 script.sh',w:'Set permissions: 7=rwx 6=rw- 5=r-x 4=r-- for owner/group/others',n:'4=read 2=write 1=execute, add values per position',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'chown',syn:'chown user:group file.txt',w:'Change file owner and group',n:'chown -R for recursive directory change',nt:''},
+  {s:'',cat:'linux',sh:'bash',cmd:'su / sudo',syn:'sudo command',w:'su = switch user, sudo = run single command as root',n:'sudo is preferred - logs who ran what command',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'apt-get',syn:'sudo apt-get install package',w:'Install package on Debian/Ubuntu',n:'apt-get update refreshes package list first',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'yum',syn:'sudo yum install package',w:'Install package on RHEL/CentOS/Fedora',n:'yum update upgrades all installed packages',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'ip addr',syn:'ip addr show',w:'Show all network interfaces and IP addresses (modern)',n:'ip route show = display routing table',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'df',syn:'df -h',w:'Disk filesystem usage, all mounts, human-readable',n:'',nt:''},
+  {s:'',cat:'linux',sh:'bash',cmd:'grep',syn:'grep -r "password" /etc/',w:'Search file contents for pattern, -r = recursive',n:'-i for case-insensitive search',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'ps',syn:'ps aux',w:'List all running processes with PID, CPU, memory, command',n:'ps aux | grep name = find specific process',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'man',syn:'man chmod',w:'Manual page for any command, q to quit',n:'Most detailed reference available for any command',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'top',syn:'top',w:'Real-time interactive process and resource viewer',n:'q to quit, k then PID to kill a process',nt:''},
+  {s:'',cat:'linux',sh:'bash',cmd:'find',syn:'find / -name "*.conf" 2>/dev/null',w:'Search filesystem for files matching pattern',n:'2>/dev/null suppresses permission-denied errors',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'dig',syn:'dig google.com',w:'DNS lookup with detailed output, better than nslookup',n:'dig +short google.com = just the IP address',nt:'tip'},
+  {s:'',cat:'linux',sh:'bash',cmd:'cat',syn:'cat /etc/hosts',w:'Display full file contents',n:'',nt:''},
+  {s:'',cat:'linux',sh:'bash',cmd:'nano',syn:'nano /etc/hosts',w:'Simple terminal text editor, beginner-friendly',n:'Ctrl+O = save, Ctrl+X = exit',nt:'tip'},
+];
+
+const MALWARE=[
+  {n:1,c:'#ff5c5c',bg:'#220d0d',t:'Investigate and Verify Malware Symptoms',d:'Confirm you are dealing with actual malware before acting. Gather info: When did it start? What changed? Look for: unexpected pop-ups, slow performance, browser changes, AV disabled, unknown processes, unusual network traffic, encrypted files, new accounts.',cmds:['tasklist','netstat -an','eventvwr.msc (Application and Security logs)'],tip:'Exam tip: FIRST always points here. Never skip to scanning. Identify before acting.'},
+  {n:2,c:'#ff5c5c',bg:'#220d0d',t:'Quarantine the Infected System',d:'Immediately disconnect from the network to stop lateral spread, C&C communication, and data exfiltration. Methods: unplug cable, disable Wi-Fi adapter, MDM/EDR network isolation. Do NOT power off - RAM contains forensic evidence.',cmds:['Physically unplug network cable','OR: disable adapter in Network Connections / Device Manager'],tip:'Exam tip: Quarantine = network isolation, NOT shutdown. RAM evidence preserved by keeping power on.'},
+  {n:3,c:'#ffb347',bg:'#221600',t:'Disable System Restore',d:'Malware can use Shadow Copies (restore points) to reinstall itself after removal. Disable System Restore before scanning. Delete all existing shadow copies to remove potential re-infection vectors.',cmds:['System Properties > System Protection > Configure > Disable System Restore','vssadmin delete shadows /all /quiet'],tip:'Exam tip: Step 3 in CompTIA sequence. Re-enable at step 8 after cleanup.'},
+  {n:4,c:'#ffb347',bg:'#221600',t:'Remediate - Boot to Safe Mode or Bootable AV',d:'Safe Mode loads minimal drivers and no startup items - malware cannot load into memory. Alternatively use a bootable rescue disk (Kaspersky Rescue Disk, Windows Defender Offline) for deeper access.',cmds:['msconfig > Boot > Safe boot > Minimal','OR: Shift+Restart > Troubleshoot > Startup Settings > Safe Mode'],tip:'Exam tip: Safe Mode with Networking if you need internet for AV updates. Minimal for full isolation.'},
+  {n:5,c:'#ffb347',bg:'#221600',t:'Run Anti-Malware Scans',d:'Run MULTIPLE tools - no single product catches everything. Update definitions first. Run full scans, not quick scans. Check specifically for rootkits. Standard combination: Windows Defender + Malwarebytes.',cmds:['MpCmdRun.exe -Scan -ScanType 2 (Windows Defender full scan)','MpCmdRun.exe -UpdateSignatures','msert.exe (Microsoft Safety Scanner, free download)'],tip:'Exam tip: Multiple tools is the exam answer. Defender + Malwarebytes = standard classroom pair.'},
+  {n:6,c:'#3ddc84',bg:'#0d2218',t:'Remove All Identified Malware',d:'Remove all threats found. Check ALL persistence locations manually: HKCU and HKLM Run registry keys, Task Scheduler, Services list, Startup folder in AppData, browser extensions. Use Autoruns (Sysinternals) to check every autostart location.',cmds:['reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run','reg query HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run','schtasks /query /fo LIST /v'],tip:'Exam tip: Check all persistence mechanisms - registry Run keys, Task Scheduler, Services, Startup folder.'},
+  {n:7,c:'#3ddc84',bg:'#0d2218',t:'Schedule Scans and Run Updates',d:'Patch the OS and ALL applications immediately - the vulnerability that allowed the infection still exists until patched. Configure automatic updates. Schedule regular automated scans going forward.',cmds:['Settings > Update and Security > Windows Update > Check for Updates','wuauclt /updatenow (legacy trigger)'],tip:'Exam tip: The vulnerability still exists until patched. Patching is remediation, not just maintenance.'},
+  {n:8,c:'#3ddc84',bg:'#0d2218',t:'Re-enable System Restore and Create Clean Restore Point',d:'Re-enable System Restore now that the system is confirmed clean. Create a new restore point immediately. Do NOT restore to any pre-infection point - it would bring the malware back.',cmds:['System Properties > System Protection > Configure > Enable System Restore','Then: Create > name it "Clean post-removal [date]"'],tip:'Exam tip: Create restore point AFTER cleanup. Pre-infection points contain malware - delete them.'},
+  {n:9,c:'#4fc3f7',bg:'#0a1a22',t:'Educate the End User',d:'Train the user on what caused the infection and how to avoid recurrence. Cover: recognising phishing, not clicking suspicious links, not installing unauthorised software, not plugging in unknown USB drives, reporting suspicious activity to IT promptly.',cmds:[],tip:'Exam tip: Education is a specifically listed required step. Never skip it.'},
+  {n:10,c:'#4fc3f7',bg:'#0a1a22',t:'Document the Incident',d:'Create a full incident report: timeline, symptoms, tools used, findings, actions taken, root cause, remediation steps, recommendations. If sensitive data was exposed, notify management and follow breach notification laws (GDPR, HIPAA, PCI-DSS, etc.).',cmds:[],tip:'Exam tip: Documentation = lessons learned. Final step in both malware removal AND incident response.'},
+];
+
+const PORTS=[
+  {svc:'FTP Data',port:'20',proto:'TCP',note:'Active mode data transfer, often blocked by firewalls - use passive FTP'},
+  {svc:'FTP Control',port:'21',proto:'TCP',note:'FTP command channel, unencrypted - use SFTP (port 22) instead'},
+  {svc:'SSH / SFTP / SCP',port:'22',proto:'TCP',note:'Encrypted shell + secure file transfer - always prefer over Telnet/FTP'},
+  {svc:'Telnet',port:'23',proto:'TCP',note:'UNENCRYPTED plain text terminal - NEVER use in production'},
+  {svc:'SMTP',port:'25',proto:'TCP',note:'Send email between mail servers, unencrypted relay'},
+  {svc:'DNS',port:'53',proto:'UDP/TCP',note:'UDP for queries, TCP for zone transfers and large responses'},
+  {svc:'DHCP Server',port:'67',proto:'UDP',note:'DHCP server listens here for broadcast discover messages'},
+  {svc:'DHCP Client',port:'68',proto:'UDP',note:'DHCP client receives lease offers here'},
+  {svc:'HTTP',port:'80',proto:'TCP',note:'Unencrypted web - use HTTPS (443) for anything sensitive'},
+  {svc:'Kerberos',port:'88',proto:'TCP/UDP',note:'Active Directory ticket-based single sign-on authentication'},
+  {svc:'POP3',port:'110',proto:'TCP',note:'Receive email, downloads and deletes from server, single device only'},
+  {svc:'IMAP',port:'143',proto:'TCP',note:'Receive email, keeps on server, syncs across multiple devices'},
+  {svc:'LDAP',port:'389',proto:'TCP/UDP',note:'Directory services, Active Directory queries, unencrypted'},
+  {svc:'HTTPS',port:'443',proto:'TCP',note:'Encrypted web via TLS - standard for all web traffic'},
+  {svc:'SMB',port:'445',proto:'TCP',note:'Windows file sharing, direct host-to-host, replaces NetBIOS 137-139'},
+  {svc:'SMTPS',port:'465',proto:'TCP',note:'SMTP over SSL/TLS, encrypted email sending (some use 587)'},
+  {svc:'LDAPS',port:'636',proto:'TCP',note:'LDAP over TLS, encrypted directory queries'},
+  {svc:'IMAP (secure)',port:'993',proto:'TCP',note:'IMAP over TLS, encrypted email retrieval'},
+  {svc:'POP3 (secure)',port:'995',proto:'TCP',note:'POP3 over TLS, encrypted email retrieval'},
+  {svc:'SNMP',port:'161',proto:'UDP',note:'Network device monitoring, read via community strings'},
+  {svc:'SNMP Trap',port:'162',proto:'UDP',note:'Devices send unsolicited alerts to SNMP manager'},
+  {svc:'RADIUS',port:'1812/1813',proto:'UDP',note:'Remote authentication for Wi-Fi and VPN access'},
+  {svc:'RDP',port:'3389',proto:'TCP',note:'Windows Remote Desktop, encrypted, change default port to harden'},
+  {svc:'VNC',port:'5900',proto:'TCP',note:'Remote screen sharing, NOT encrypted by default - tunnel via SSH'},
+];
+
+const CHEAT=[
+  {h:'Exam Details - 220-1202 V15',rows:[['Launched','March 25, 2025'],['Questions','Max 90 (MCQ + drag-and-drop + PBQs)'],['Time','90 minutes'],['Passing score','700 / 900 (approx 78%)'],['D1 Operating Systems','28%'],['D2 Security','28%'],['D3 Software Troubleshooting','23%'],['D4 Operational Procedures','21%']]},
+  {h:'Incident Response Order',rows:[['1 Identify','Confirm and scope the incident'],['2 Contain','Isolate from network (do NOT power off)'],['3 Eradicate','Remove malware, close vulnerability'],['4 Recover','Restore from clean backup, patch, re-enable'],['5 Document','Incident report, chain of custody, lessons learned'],['Memory','I Can Eat Raw Dumplings']]},
+  {h:'Malware Removal - 10 Steps',rows:[['1','Investigate and verify symptoms'],['2','Quarantine - disconnect from network'],['3','Disable System Restore'],['4','Boot to Safe Mode or bootable AV'],['5','Run anti-malware scans (multiple tools)'],['6','Remove all identified malware'],['7','Run OS and app updates, schedule scans'],['8','Re-enable System Restore, create clean restore point'],['9','Educate the end user'],['10','Document the incident']]},
+  {h:'Backup Types',rows:[['Full','ALL data, slowest backup, fastest restore, most storage'],['Incremental','Changes since last backup (any). Fast backup, slow restore.'],['Differential','Changes since last full. Faster restore than incremental.'],['3-2-1 Rule','3 copies, 2 media types, 1 offsite or cloud'],['RTO','Max acceptable downtime before restore complete'],['RPO','Max acceptable data loss = backup frequency required']]},
+  {h:'Wireless Security Quick Reference',rows:[['WEP','BROKEN - 24-bit IV + RC4, crackable in minutes, never use'],['WPA-TKIP','Deprecated - RC4 still used, not acceptable'],['WPA2-AES','Current standard, KRACK vulnerability - patch it'],['WPA3-SAE','Latest, SAE replaces PSK, no offline dictionary attacks'],['WPS PIN','Brute-forceable design flaw - DISABLE IT always']]},
+  {h:'Social Engineering Attacks',rows:[['Phishing','Fake email, malicious link or attachment'],['Vishing','Voice/phone call social engineering'],['Smishing','SMS text-based phishing'],['Spear phishing','Targeted phishing at specific individual or org'],['Whaling','Spear phishing targeting executives (CEO, CFO)'],['QR phishing','Malicious QR codes to fake sites'],['Tailgating','Physically following someone into secured area'],['Shoulder surfing','Watching someone type credentials']]},
+  {h:'Key Repair Commands',rows:[['sfc /scannow','Scan and repair Windows system files (Admin required)'],['dism /online /cleanup-image /restorehealth','Repair Windows image via Windows Update'],['bootrec /fixmbr','Rewrite Master Boot Record'],['bootrec /fixboot','Rewrite active partition boot sector'],['bootrec /rebuildbcd','Rebuild Boot Configuration Data'],['chkdsk C: /f /r','Fix filesystem errors and scan bad sectors'],['ipconfig /flushdns','Clear DNS resolver cache'],['gpupdate /force','Force reapply all Group Policy settings']]},
+  {h:'Encryption Quick Reference',rows:[['AES','Symmetric, 128/256-bit, BitLocker, WPA2'],['RSA','Asymmetric, 2048+ bits, TLS, certificates, signing'],['SHA-256','Hashing ONLY - cannot be reversed, file integrity'],['MD5','Hashing, weak, checksums only'],['BitLocker','Windows FDE, requires TPM 1.2+, Pro/Enterprise only'],['EFS','File-level encryption, NTFS only, tied to user account']]},
+  {h:'Windows Editions',rows:[['Home','No BitLocker, no domain, no gpedit, no RDP host, no Hyper-V'],['Pro','+ BitLocker, domain join, gpedit, RDP host, Hyper-V'],['Pro for Workstations','+ ReFS, persistent memory, 4 CPUs, 6TB RAM'],['Enterprise','+ AppLocker, DirectAccess, volume licensing'],['Win11 requirements','UEFI + TPM 2.0 + 64-bit CPU + 4GB RAM + 64GB storage']]},
+  {h:'Physical Security Controls',rows:[['Man-trap','Two-door airlock, prevents tailgating'],['Badge/key card','Controlled entry, full audit trail'],['CCTV','Deterrent and evidence'],['Cable lock','Kensington lock for laptops'],['Clean desk policy','Sensitive info locked away when not in use'],['Privacy screen','Prevents shoulder surfing']]},
+  {h:'Safety and Disposal',rows:[['Class C fire','Electrical: CO2, dry chemical, clean agent ONLY - never water'],['ESD wrist strap','Required when handling PCBs, RAM, CPUs'],['LOTO','Lockout/tagout before working on powered equipment'],['Degaussing','Erases HDDs and magnetic tapes - DOES NOT work on SSDs'],['CRT monitors','Contain lead - certified e-waste recycler required'],['Batteries','NEVER landfill - recycling centres only'],['SDS (MSDS)','Safety Data Sheet - OSHA required for any chemical on-site']]},
+  {h:'6-Step Troubleshooting Methodology',rows:[['1','Identify the problem'],['2','Establish theory of probable cause'],['3','Test the theory'],['4','Establish plan of action'],['5','Implement solution or escalate'],['6','Verify full system functionality'],['7','Document findings and lessons learned']]},
+];
+
+// ─────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────
+let page='home';
+let fcDom='all',fcCards=[],fcIdx=0,fcFlip=false;
+let qzDom='all',qzCards=[],qzIdx=0,qzAns=false,qzSco=0;
+let refDom='d1';
+let cliCat='all';
+let drillCards=[...PORTS],drillIdx=0,drillFlip=false,drillR=0,drillW=0;
+
+function lp(){try{return JSON.parse(localStorage.getItem('a1202')||'{}')}catch(e){return{}}}
+function sp(){try{localStorage.setItem('a1202',JSON.stringify(P))}catch(e){}}
+let P=lp();
+if(!P.r)P.r=0;if(!P.w)P.w=0;if(!P.qr)P.qr=0;if(!P.qt)P.qt=0;if(!P.str)P.str=0;if(!P.bd)P.bd={};
+
+// ─────────────────────────────────────────────────────────
+// NAV
+// ─────────────────────────────────────────────────────────
+const pageMap={home:0,fc:1,qz:2,ref:3,cli:4,mal:5,ports:6,cs:7,prog:8};
+function go(p){
+  page=p;
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));
+  const nav=document.querySelectorAll('.ni');
+  if(pageMap[p]!==undefined)nav[pageMap[p]].classList.add('on');
+  if(p==='fc')initFC();
+  if(p==='qz')initQZ();
+  if(p==='ref')initRef();
+  if(p==='cli')initCLI();
+  if(p==='mal')renderMalware();
+  if(p==='ports')initPorts();
+  if(p==='cs')renderCS();
+  if(p==='prog')renderProg();
+  if(p==='home')updateHome();
+  updateSB();
+  window.scrollTo(0,0);
+}
+function goFC(d){fcDom=d;go('fc');}
+
+// ─────────────────────────────────────────────────────────
+// FILTER BARS
+// ─────────────────────────────────────────────────────────
+function mkFilters(cid,active,cb){
+  const c=document.getElementById(cid);
+  c.innerHTML='';
+  DOMS.forEach(d=>{
+    const b=document.createElement('button');
+    b.className='fb'+(d.id===active?' on':'');
+    b.textContent=d.id==='all'?'All Domains':d.short;
+    b.onclick=()=>cb(d.id);
+    c.appendChild(b);
+  });
+}
+
+// ─────────────────────────────────────────────────────────
+// FLASHCARDS
+// ─────────────────────────────────────────────────────────
+function initFC(){
+  mkFilters('fc-filters',fcDom,d=>{fcDom=d;fcIdx=0;fcFlip=false;initFC();});
+  fcCards=fcDom==='all'?[...FC]:FC.filter(c=>c.d===fcDom);
+  if(fcIdx>=fcCards.length)fcIdx=0;
+  renderFC();
+}
+function renderFC(){
+  if(!fcCards.length)return;
+  const c=fcCards[fcIdx];
+  const dom=DOMS.find(d=>d.id===c.d);
+  document.getElementById('fc-inner').classList.toggle('flip',fcFlip);
+  document.getElementById('fc-dt').textContent=dom?dom.label.toUpperCase():'';
+  document.getElementById('fc-dt2').textContent='ANSWER';
+  document.getElementById('fc-q').textContent=c.q;
+  document.getElementById('fc-a').textContent=c.a;
+  document.getElementById('fc-ctr').textContent=(fcIdx+1)+' / '+fcCards.length;
+  const tag=document.getElementById('fc-tag');
+  tag.className='tag tag-'+c.d;
+  tag.textContent=dom?dom.label:'';
+  document.getElementById('fc-bar').style.width=Math.round((fcIdx+1)/fcCards.length*100)+'%';
+}
+function flipCard(){fcFlip=!fcFlip;renderFC();}
+function fcNext(){fcIdx=(fcIdx+1)%fcCards.length;fcFlip=false;renderFC();}
+function fcPrev(){fcIdx=(fcIdx-1+fcCards.length)%fcCards.length;fcFlip=false;renderFC();}
+function mark(ok){
+  const c=fcCards[fcIdx];
+  if(ok){P.r++;P.str++;}else{P.w++;P.str=0;}
+  if(!P.bd[c.d])P.bd[c.d]={r:0,w:0};
+  if(ok)P.bd[c.d].r++;else P.bd[c.d].w++;
+  sp();updateSB();fcNext();
+}
+function shuffleFC(){
+  for(let i=fcCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcCards[i],fcCards[j]]=[fcCards[j],fcCards[i]];}
+  fcIdx=0;fcFlip=false;renderFC();
+}
+
+// ─────────────────────────────────────────────────────────
+// QUIZ
+// ─────────────────────────────────────────────────────────
+function initQZ(){
+  mkFilters('qz-filters',qzDom,d=>{qzDom=d;qzIdx=0;qzSco=0;qzAns=false;initQZ();});
+  qzCards=qzDom==='all'?[...QZ]:QZ.filter(q=>q.d===qzDom);
+  for(let i=qzCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qzCards[i],qzCards[j]]=[qzCards[j],qzCards[i]];}
+  renderQZ();
+}
+function renderQZ(){
+  const area=document.getElementById('qz-area');
+  if(!qzCards.length){area.innerHTML='<p style="color:var(--tx2)">No questions for this domain.</p>';return;}
+  if(qzIdx>=qzCards.length){
+    const pct=Math.round(qzSco/qzCards.length*100);
+    const pass=pct>=75;
+    P.qr+=qzSco;P.qt+=qzCards.length;sp();updateSB();
+    area.innerHTML=`<div class="res-card"><div class="res-pct" style="color:${pass?'var(--gn)':'var(--rd)'}">${pct}%</div><div class="res-lbl">${qzSco} of ${qzCards.length} correct</div><div class="res-grade ${pass?'gp':'gf'}">${pass?'PASS':'NEEDS WORK'}</div><p style="color:var(--tx2);font-size:13px;margin-bottom:1.5rem;">Exam pass = 700/900 (~78%). ${pass?'You are in range. Keep going.':'Focus on weak domains in Reference and Flashcards.'}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-ac" onclick="qzIdx=0;qzSco=0;qzAns=false;initQZ();">Try again</button><button class="btn btn-gh" onclick="go('ref')">Review reference &rarr;</button></div></div>`;
+    return;
+  }
+  const q=qzCards[qzIdx];
+  const dom=DOMS.find(d=>d.id===q.d);
+  const opts=q.opts.map((o,i)=>`<button class="qopt" id="o${i}" onclick="answerQZ(${i})"><span class="qltr">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join('');
+  area.innerHTML=`<div class="qcard"><div class="qmeta"><span class="qtag">${dom?dom.label:''} &bull; Q${qzIdx+1} of ${qzCards.length}</span><span class="qsco">${qzSco} correct</span></div><div class="qq">${q.q}</div><div class="qopts">${opts}</div><div id="qexp"></div></div><div class="qnav"><button class="btn btn-ac" id="qnxt" style="display:none" onclick="nextQZ()">Next &rarr;</button></div>`;
+  qzAns=false;
+}
+function answerQZ(sel){
+  if(qzAns)return;
+  qzAns=true;
+  const q=qzCards[qzIdx];
+  const ok=sel===q.ans;
+  if(ok)qzSco++;
+  document.querySelectorAll('.qopt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans)b.classList.add('cor');
+    else if(i===sel&&!ok)b.classList.add('wrg');
+  });
+  document.getElementById('qexp').innerHTML=`<div class="exp"><strong>${ok?'Correct!':'Incorrect.'}</strong> ${q.exp}</div>`;
+  document.getElementById('qnxt').style.display='block';
+}
+function nextQZ(){qzIdx++;qzAns=false;renderQZ();}
+
+// ─────────────────────────────────────────────────────────
+// REFERENCE
+// ─────────────────────────────────────────────────────────
+function initRef(){
+  mkFilters('ref-filters',refDom,d=>{refDom=d;initRef();});
+  const sec=REF[refDom]||[];
+  document.getElementById('ref-area').innerHTML=sec.map(s=>`<div class="rcard"><div class="rhead">${s.title}</div><table class="rtbl">${s.rows.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table></div>`).join('');
+}
+
+// ─────────────────────────────────────────────────────────
+// CLI
+// ─────────────────────────────────────────────────────────
+function initCLI(){renderCLItable();filterCLI();}
+function setCC(cat,btn){
+  cliCat=cat;
+  document.querySelectorAll('.cli-tb .fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filterCLI();
+}
+function filterCLI(){
+  const q=(document.getElementById('cli-s').value||'').toLowerCase();
+  const tbody=document.getElementById('ctbody');
+  let vis=0;
+  Array.from(tbody.querySelectorAll('tr')).forEach(tr=>{
+    if(tr.classList.contains('csr'))return;
+    const cat=tr.dataset.cat||'';
+    const txt=(tr.dataset.srch||'').toLowerCase();
+    const cm=cliCat==='all'||cat===cliCat;
+    const qm=!q||txt.includes(q);
+    tr.classList.toggle('hid',!(cm&&qm));
+    if(cm&&qm)vis++;
+  });
+  let sr=null,sv=false;
+  Array.from(tbody.querySelectorAll('tr')).forEach(tr=>{
+    if(tr.classList.contains('csr')){if(sr)sr.classList.toggle('hid',!sv);sr=tr;sv=false;}
+    else if(!tr.classList.contains('hid')){sv=true;}
+  });
+  if(sr)sr.classList.toggle('hid',!sv);
+  document.getElementById('cli-cnt').textContent=vis+' commands';
+}
+function renderCLItable(){
+  const tbody=document.getElementById('ctbody');
+  const badge={cmd:'<span class="cbadge cb-cmd">CMD</span>',bash:'<span class="cbadge cb-sh">BASH</span>'};
+  let lastS='',html='';
+  CLI_DATA.forEach(r=>{
+    if(r.s&&r.s!==lastS){lastS=r.s;html+=`<tr class="csr"><td colspan="5">${r.s}</td></tr>`;}
+    const nc=r.nt==='warn'?'tn w':r.nt==='tip'?'tn t':'tn';
+    const srch=[r.cmd,r.syn,r.w,r.n,r.cat].join(' ').replace(/"/g,'&quot;');
+    html+=`<tr data-cat="${r.cat}" data-srch="${srch}"><td class="tc">${r.cmd}</td><td>${badge[r.sh]||''}</td><td class="ts">${r.syn}</td><td class="tw">${r.w}</td><td class="${nc}">${r.n}</td></tr>`;
+  });
+  tbody.innerHTML=html;
+}
+
+// ─────────────────────────────────────────────────────────
+// MALWARE
+// ─────────────────────────────────────────────────────────
+function renderMalware(){
+  document.getElementById('mal-area').innerHTML=MALWARE.map(s=>`
+    <div class="step">
+      <div class="stepn-wrap"><div class="stepn" style="background:${s.bg};border-color:${s.c};color:${s.c}">${s.n}</div></div>
+      <div class="stepb">
+        <div class="step-t">${s.t}</div>
+        <div class="step-d">${s.d}</div>
+        ${s.cmds.length?'<ul class="step-c">'+s.cmds.map(c=>`<li>${c}</li>`).join('')+'</ul>':''}
+        ${s.tip?`<div class="step-tip">&#127919; ${s.tip}</div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+// ─────────────────────────────────────────────────────────
+// PORTS DRILL
+// ─────────────────────────────────────────────────────────
+function initPorts(){
+  document.getElementById('ports-ref').innerHTML=PORTS.map(p=>`<tr style="border-bottom:1px solid var(--bd)"><td style="padding:7px 12px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--ac);">${p.port}</td><td style="padding:7px 12px;font-size:11px;color:var(--tx3);">${p.proto}</td><td style="padding:7px 12px;font-size:13px;color:var(--tx);">${p.svc}</td><td style="padding:7px 12px;font-size:12px;color:var(--tx2);">${p.note}</td></tr>`).join('');
+}
+function startDrill(){
+  drillCards=[...PORTS];
+  shuffleDrill();
+}
+function shuffleDrill(){
+  for(let i=drillCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[drillCards[i],drillCards[j]]=[drillCards[j],drillCards[i]];}
+  drillIdx=0;drillFlip=false;drillR=0;drillW=0;
+  renderDrill();
+}
+function renderDrill(){
+  if(!drillCards.length)return;
+  const p=drillCards[drillIdx%drillCards.length];
+  document.getElementById('p-svc').textContent=p.svc;
+  document.getElementById('p-proto').textContent=p.proto;
+  document.getElementById('p-num').textContent=p.port;
+  document.getElementById('p-note').textContent=p.note;
+  document.getElementById('p-ans').style.display=drillFlip?'block':'none';
+  document.getElementById('p-hint').textContent=drillFlip?'[click to hide]':'[click to reveal port number]';
+  document.getElementById('drill-score').textContent=drillCards.length?`${drillR} right / ${drillW} wrong`:'';
+}
+function togglePort(){drillFlip=!drillFlip;renderDrill();}
+function dRight(){drillR++;drillFlip=false;drillIdx=(drillIdx+1)%drillCards.length;renderDrill();}
+function dWrong(){drillW++;drillFlip=false;drillIdx=(drillIdx+1)%drillCards.length;renderDrill();}
+
+// ─────────────────────────────────────────────────────────
+// CHEAT SHEET
+// ─────────────────────────────────────────────────────────
+function renderCS(){
+  document.getElementById('cs-area').innerHTML=CHEAT.map(s=>`<div class="cs-section"><div class="cs-head">${s.h}</div><table class="cs-tbl">${s.rows.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table></div>`).join('');
+}
+
+// ─────────────────────────────────────────────────────────
+// PROGRESS
+// ─────────────────────────────────────────────────────────
+function renderProg(){
+  const tot=P.r+P.w;
+  const pct=tot?Math.round(P.r/tot*100):0;
+  const qpct=P.qt?Math.round(P.qr/P.qt*100):null;
+  document.getElementById('pg-tot').textContent=tot;
+  document.getElementById('pg-pct').textContent=tot?pct+'%':'&mdash;';
+  document.getElementById('pg-qsc').textContent=qpct!==null?qpct+'%':'&mdash;';
+  document.getElementById('pg-str').textContent=P.str;
+  document.getElementById('pg-doms').innerHTML=DOMS.filter(d=>d.id!=='all').map(d=>{
+    const s=P.bd[d.id]||{r:0,w:0};
+    const t=s.r+s.w;
+    const p=t?Math.round(s.r/t*100):0;
+    const col=p>=80?'var(--gn)':p>=60?'var(--am)':t>0?'var(--rd)':'var(--tx3)';
+    return `<div class="dpi"><div class="dph"><div class="dpn">${d.label}</div><div class="dpp" style="color:${col}">${t?p+'%':'&mdash;'}</div></div><div class="dpbar"><div class="dpfill" style="width:${p}%;background:${col}"></div></div><div class="dpst">${s.r} correct &bull; ${s.w} wrong &bull; ${t} total</div></div>`;
+  }).join('');
+}
+function resetAll(){
+  if(confirm('Reset ALL progress? This cannot be undone.')){
+    P={r:0,w:0,qr:0,qt:0,str:0,bd:{}};sp();renderProg();updateSB();
+  }
+}
+
+// ─────────────────────────────────────────────────────────
+// SIDEBAR + HOME
+// ─────────────────────────────────────────────────────────
+function updateSB(){
+  const tot=P.r+P.w;
+  const pct=tot?Math.round(P.r/tot*100):0;
+  document.getElementById('sb-fill').style.width=pct+'%';
+  document.getElementById('sb-stat').textContent=tot?pct+'% &bull; '+tot+' cards':'0 cards studied';
+}
+function updateHome(){
+  const tot=P.r+P.w;
+  const pct=tot?Math.round(P.r/tot*100):0;
+  const qpct=P.qt?Math.round(P.qr/P.qt*100):null;
+  document.getElementById('h-tot').textContent=tot;
+  document.getElementById('h-pct').textContent=tot?pct+'%':'&mdash;';
+  document.getElementById('h-qz').textContent=qpct!==null?qpct+'%':'&mdash;';
+  document.getElementById('h-str').textContent=P.str;
+}
+
+// ─────────────────────────────────────────────────────────
+// KEYBOARD
+// ─────────────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(page==='fc'){
+    if(e.key==='ArrowRight')fcNext();
+    if(e.key==='ArrowLeft')fcPrev();
+    if(e.key===' '){e.preventDefault();flipCard();}
+    if(e.key==='1')mark(true);
+    if(e.key==='0')mark(false);
+  }
+  if(page==='qz'&&qzAns&&(e.key==='ArrowRight'||e.key==='Enter'))nextQZ();
+  if(page==='ports'&&drillCards.length){
+    if(e.key===' '){e.preventDefault();togglePort();}
+    if(e.key==='1')dRight();
+    if(e.key==='0')dWrong();
+  }
+});
+
+// BOOT
+updateSB();updateHome();
+</script>
+</body>
+</html>

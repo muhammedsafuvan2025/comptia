@@ -1048,30 +1048,32 @@ let P=lp();
 if(!P.r)P.r=0;if(!P.w)P.w=0;if(!P.qr)P.qr=0;if(!P.qt)P.qt=0;if(!P.str)P.str=0;if(!P.bd)P.bd={};
 
 // ─────────────────────────────────────────────────────────
-// NAV
+// ROUTING — multi-page: each section is its own HTML file
 // ─────────────────────────────────────────────────────────
-const pageMap={home:0,fc:1,qz:2,ref:3,cli:4,mal:5,ports:6,cs:7,prog:8,deep:9};
-function go(p){
-  page=p;
-  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
-  document.getElementById('pg-'+p).classList.add('on');
-  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));
-  const nav=document.querySelectorAll('.ni');
-  if(pageMap[p]!==undefined)nav[pageMap[p]].classList.add('on');
-  if(p==='fc')initFC();
-  if(p==='qz')initQZ();
-  if(p==='ref')initRef();
-  if(p==='cli')initCLI();
-  if(p==='mal')renderMalware();
-  if(p==='ports')initPorts();
-  if(p==='cs')renderCS();
-  if(p==='prog')renderProg();
-  if(p==='deep')renderDeepDive();
-  if(p==='home')updateHome();
-  updateSB();
-  window.scrollTo(0,0);
+{
+  const _f=window.location.pathname.split('/').pop()||'index.html';
+  const _m={'index.html':'home','flashcards.html':'fc','quiz.html':'qz','reference.html':'ref',
+    'cli.html':'cli','malware.html':'mal','ports.html':'ports','cheatsheet.html':'cs',
+    'progress.html':'prog','deep-dive.html':'deep'};
+  page=_m[_f]||'home';
 }
-function goFC(d){fcDom=d;go('fc');}
+
+function go(p){
+  const f={home:'index.html',fc:'flashcards.html',qz:'quiz.html',ref:'reference.html',
+    cli:'cli.html',mal:'malware.html',ports:'ports.html',cs:'cheatsheet.html',
+    prog:'progress.html',deep:'deep-dive.html'};
+  window.location.href=f[p]||'index.html';
+}
+function goFC(d){window.location.href='flashcards.html?domain='+d;}
+
+function initNav(){
+  const m={home:'nav-home',fc:'nav-fc',qz:'nav-qz',ref:'nav-ref',cli:'nav-cli',
+    mal:'nav-mal',ports:'nav-ports',cs:'nav-cs',prog:'nav-prog',deep:'nav-deep'};
+  const el=document.getElementById(m[page]);
+  if(el)el.classList.add('on');
+}
+
+if(page==='deep'){window.addEventListener('hashchange',renderDeepDive);}
 
 // ─────────────────────────────────────────────────────────
 // FILTER BARS
@@ -1277,37 +1279,84 @@ function renderCS(){
 // ─────────────────────────────────────────────────────────
 // DEEP DIVE
 // ─────────────────────────────────────────────────────────
-let deepDom='all',deepQ='';
+let deepDom='all',deepQ='',deepSel=null;
+
 function renderDeepDive(){
-  mkFilters('deep-filters',deepDom,d=>{deepDom=d;renderDeepDive();});
+  const hash=window.location.hash.slice(1);
+  const idx=parseInt(hash);
+  if(!isNaN(idx)&&idx>=0&&idx<DEEPDIVE.length){deepSel=idx;_deepDetail(idx);}
+  else{deepSel=null;_deepList();}
+}
+
+function _deepList(){
+  const sr=document.getElementById('deep-search-row');
+  if(sr)sr.style.display='';
+  mkFilters('deep-filters',deepDom,d=>{deepDom=d;deepSel=null;renderDeepDive();});
   const q=deepQ.toLowerCase();
-  const filtered=DEEPDIVE.filter(o=>{
+  const hits=DEEPDIVE.map((o,i)=>({o,i})).filter(({o})=>{
     const dm=deepDom==='all'||o.domain===deepDom;
     if(!q)return dm;
     const text=[o.obj,o.title,...o.sections.flatMap(s=>[s.h,...s.rows.map(r=>r.join(' '))])].join(' ').toLowerCase();
     return dm&&text.includes(q);
   });
   const area=document.getElementById('deep-area');
-  if(!filtered.length){area.innerHTML='<p style="color:var(--tx2);padding:2rem;">No objectives match your filter.</p>';return;}
-  area.innerHTML=filtered.map(o=>{
+  if(!hits.length){area.innerHTML='<p style="color:var(--tx2);padding:2rem;">No objectives match.</p>';return;}
+  area.innerHTML=`<div class="deep-grid">${hits.map(({o,i})=>{
     const dom=DOMS.find(d=>d.id===o.domain);
-    const secs=o.sections.map(s=>{
-      const isMatrix=s.type==='matrix';
-      let tbl;
-      if(isMatrix){
-        const [hdr,...drows]=s.rows;
-        tbl=`<table class="deep-mtbl"><thead><tr>${hdr.map((h,i)=>`<th${i>0?' style="width:80px;"':''}>${h}</th>`).join('')}</tr></thead><tbody>${drows.map(r=>`<tr>${r.map((c,i)=>{
-          if(i===0)return`<td style="text-align:left;color:var(--tx);font-size:12px;">${c}</td>`;
-          const col=c==='✓'?'var(--gn)':c==='✗'?'var(--rd)':c==='Yes'?'var(--gn)':c==='No'?'var(--rd)':'var(--tx2)';
-          return`<td style="color:${col};font-weight:${c==='✓'||c==='✗'?'700':'400'}">${c}</td>`;
-        }).join('')}</tr>`).join('')}</tbody></table>`;
-      }else{
-        tbl=`<table class="deep-tbl"><tbody>${s.rows.map(([k,...rest])=>`<tr><td>${k}</td><td>${rest.join(' ')}</td></tr>`).join('')}</tbody></table>`;
-      }
-      return`<div class="obj-sec-h">${s.h}</div>${tbl}`;
-    }).join('');
-    return`<div class="obj-card"><div class="obj-header"><span class="obj-num">OBJ ${o.obj}</span><span class="obj-title">${o.title}</span><span class="tag tag-${o.domain}" style="margin-left:auto;">${dom?dom.short:''}</span></div><div class="obj-body">${secs}</div></div>`;
-  }).join('');
+    const preview=o.sections.slice(0,3).map(s=>s.h).join(' &bull; ')+(o.sections.length>3?'&hellip;':'');
+    return`<div class="deep-obj-card" onclick="window.location.hash='${i}'">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;">
+        <span class="obj-num">OBJ ${o.obj}</span>
+        <span class="tag tag-${o.domain}">${dom?dom.short:''}</span>
+        <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3)">${o.sections.length} sections</span>
+      </div>
+      <div class="hc-t">${o.title}</div>
+      <div class="hc-d" style="margin-top:6px;line-height:1.6;">${preview}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function _buildSecHTML(s){
+  const isMatrix=s.type==='matrix';
+  if(isMatrix){
+    const [hdr,...drows]=s.rows;
+    const tbl=`<table class="deep-mtbl"><thead><tr>${hdr.map((h,i)=>`<th${i>0?' style="width:82px;"':''}>${h}</th>`).join('')}</tr></thead><tbody>${drows.map(r=>`<tr>${r.map((c,i)=>{
+      if(i===0)return`<td style="text-align:left;color:var(--tx);font-size:12px;">${c}</td>`;
+      const col=c==='✓'||c==='Yes'?'var(--gn)':c==='✗'||c==='No'?'var(--rd)':'var(--tx2)';
+      return`<td style="color:${col};font-weight:${c==='✓'||c==='✗'?'700':'400'}">${c}</td>`;
+    }).join('')}</tr>`).join('')}</tbody></table>`;
+    return`<div class="obj-sec-h">${s.h}</div>${tbl}`;
+  }
+  const tbl=`<table class="deep-tbl"><tbody>${s.rows.map(([k,...rest])=>`<tr><td>${k}</td><td>${rest.join(' ')}</td></tr>`).join('')}</tbody></table>`;
+  return`<div class="obj-sec-h">${s.h}</div>${tbl}`;
+}
+
+function _deepDetail(idx){
+  const sr=document.getElementById('deep-search-row');
+  if(sr)sr.style.display='none';
+  document.getElementById('deep-filters').innerHTML='';
+  const o=DEEPDIVE[idx];
+  const dom=DOMS.find(d=>d.id===o.domain);
+  const prev=idx>0?DEEPDIVE[idx-1]:null;
+  const next=idx<DEEPDIVE.length-1?DEEPDIVE[idx+1]:null;
+  const navBtns=()=>`<div class="deep-nav">
+    <button class="btn btn-gh" onclick="deepSel=null;window.location.hash=''">&#8592; All Objectives</button>
+    <div class="deep-nav-right">
+      ${prev?`<button class="btn btn-gh" onclick="window.location.hash='${idx-1}'">&#8592; OBJ ${prev.obj}</button>`:''}
+      ${next?`<button class="btn btn-ac" onclick="window.location.hash='${idx+1}'">OBJ ${next.obj} &#8594;</button>`:''}
+    </div>
+  </div>`;
+  document.getElementById('deep-area').innerHTML=
+    navBtns()+
+    `<div class="obj-card">
+      <div class="obj-header">
+        <span class="obj-num">OBJ ${o.obj}</span>
+        <span class="obj-title">${o.title}</span>
+        <span class="tag tag-${o.domain}" style="margin-left:auto;">${dom?dom.short:''}</span>
+      </div>
+      <div class="obj-body">${o.sections.map(_buildSecHTML).join('')}</div>
+    </div>`+
+    navBtns();
 }
 
 // ─────────────────────────────────────────────────────────
@@ -1373,5 +1422,4 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-// BOOT
-updateSB();updateHome();
+// BOOT — each HTML page calls updateSB(); initNav(); and its own init after this script loads

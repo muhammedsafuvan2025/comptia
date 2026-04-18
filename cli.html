@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CompTIA A+ 220-1202 V15 &mdash; CLI Commands</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-badge">220-1202 V15</div>
+    <div class="sb-title">CompTIA A+<br>Core 2</div>
+    <div class="sb-sub">Study System &bull; 2025</div>
+  </div>
+  <div class="sb-lbl">Study</div>
+  <a class="ni" id="nav-home" href="index.html"><span class="ic">&#8962;</span>Dashboard</a>
+  <a class="ni" id="nav-fc" href="flashcards.html"><span class="ic">&#9672;</span>Flashcards</a>
+  <a class="ni" id="nav-qz" href="quiz.html"><span class="ic">&#9675;</span>Quiz Mode</a>
+  <a class="ni" id="nav-ref" href="reference.html"><span class="ic">&#8801;</span>Reference</a>
+  <a class="ni" id="nav-cli" href="cli.html"><span class="ic">&gt;_</span>CLI Commands</a>
+  <a class="ni" id="nav-mal" href="malware.html"><span class="ic">&#9763;</span>Malware Removal</a>
+  <a class="ni" id="nav-ports" href="ports.html"><span class="ic">#</span>Ports Drill</a>
+  <a class="ni" id="nav-cs" href="cheatsheet.html"><span class="ic">&#9733;</span>Cheat Sheet</a>
+  <a class="ni" id="nav-prog" href="progress.html"><span class="ic">&#9678;</span>Progress</a>
+  <a class="ni" id="nav-deep" href="deep-dive.html"><span class="ic">&#9635;</span>Objectives Deep Dive</a>
+  <div class="sb-lbl">Domains</div>
+  <a class="ni" href="flashcards.html?domain=d1" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D1 &bull; Operating Systems</a>
+  <a class="ni" href="flashcards.html?domain=d2" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D2 &bull; Security</a>
+  <a class="ni" href="flashcards.html?domain=d3" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D3 &bull; Troubleshooting</a>
+  <a class="ni" href="flashcards.html?domain=d4" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D4 &bull; Ops</a>
+  <div class="sb-prog">
+    <div class="sb-prog-lbl">Overall accuracy</div>
+    <div class="sb-pbar"><div class="sb-pfill" id="sb-fill" style="width:0%"></div></div>
+    <div class="sb-pstat" id="sb-stat">0 cards studied</div>
+  </div>
+</aside>
+
+<main class="main">
+<div class="pg on" id="pg-cli">
+  <div class="ph"><div class="pt"><span class="pfx mn">&gt;_</span>CLI Commands</div><div class="ps">Obj 1.2 Windows CMD navigation + tools &bull; Obj 1.11 Linux &bull; 220-1202 V15 only</div></div>
+  <div class="cli-tb">
+    <input class="cli-srch" id="cli-s" type="text" placeholder="Search command, syntax, description..." oninput="filterCLI()">
+    <button class="fb on" onclick="setCC('all',this)">All</button>
+    <button class="fb" onclick="setCC('nav',this)">Navigation</button>
+    <button class="fb" onclick="setCC('net',this)">Networking</button>
+    <button class="fb" onclick="setCC('disk',this)">Disk</button>
+    <button class="fb" onclick="setCC('sys',this)">System</button>
+    <button class="fb" onclick="setCC('linux',this)">Linux</button>
+    <span class="cli-cnt" id="cli-cnt"></span>
+  </div>
+  <div class="cli-wrap"><table class="ctbl" id="ctbl"><thead><tr><th>Command</th><th>Shell</th><th>Syntax / Example</th><th>What it does</th><th>Note</th></tr></thead><tbody id="ctbody"></tbody></table></div>
+</div>
+</main>
+</div>
+<script src="script.js"></script>
+<script>updateSB();initNav();initCLI();</script>
+</body>
+</html>

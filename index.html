@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>CompTIA A+ 220-1202 V15</title>
+<title>CompTIA A+ 220-1202 V15 &mdash; Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="shell">
 
-<!-- SIDEBAR -->
 <aside class="sb">
   <div class="sb-logo">
     <div class="sb-badge">220-1202 V15</div>
@@ -18,21 +17,21 @@
     <div class="sb-sub">Study System &bull; 2025</div>
   </div>
   <div class="sb-lbl">Study</div>
-  <a class="ni on" onclick="go('home')" href="#"><span class="ic">&#8962;</span>Dashboard</a>
-  <a class="ni" onclick="go('fc')" href="#"><span class="ic">&#9672;</span>Flashcards</a>
-  <a class="ni" onclick="go('qz')" href="#"><span class="ic">&#9675;</span>Quiz Mode</a>
-  <a class="ni" onclick="go('ref')" href="#"><span class="ic">&#8801;</span>Reference</a>
-  <a class="ni" onclick="go('cli')" href="#"><span class="ic">&gt;_</span>CLI Commands</a>
-  <a class="ni" onclick="go('mal')" href="#"><span class="ic">&#9763;</span>Malware Removal</a>
-  <a class="ni" onclick="go('ports')" href="#"><span class="ic">#</span>Ports Drill</a>
-  <a class="ni" onclick="go('cs')" href="#"><span class="ic">&#9733;</span>Cheat Sheet</a>
-  <a class="ni" onclick="go('prog')" href="#"><span class="ic">&#9678;</span>Progress</a>
-  <a class="ni" onclick="go('deep')" href="#"><span class="ic">&#9635;</span>Objectives Deep Dive</a>
+  <a class="ni" id="nav-home" href="index.html"><span class="ic">&#8962;</span>Dashboard</a>
+  <a class="ni" id="nav-fc" href="flashcards.html"><span class="ic">&#9672;</span>Flashcards</a>
+  <a class="ni" id="nav-qz" href="quiz.html"><span class="ic">&#9675;</span>Quiz Mode</a>
+  <a class="ni" id="nav-ref" href="reference.html"><span class="ic">&#8801;</span>Reference</a>
+  <a class="ni" id="nav-cli" href="cli.html"><span class="ic">&gt;_</span>CLI Commands</a>
+  <a class="ni" id="nav-mal" href="malware.html"><span class="ic">&#9763;</span>Malware Removal</a>
+  <a class="ni" id="nav-ports" href="ports.html"><span class="ic">#</span>Ports Drill</a>
+  <a class="ni" id="nav-cs" href="cheatsheet.html"><span class="ic">&#9733;</span>Cheat Sheet</a>
+  <a class="ni" id="nav-prog" href="progress.html"><span class="ic">&#9678;</span>Progress</a>
+  <a class="ni" id="nav-deep" href="deep-dive.html"><span class="ic">&#9635;</span>Objectives Deep Dive</a>
   <div class="sb-lbl">Domains</div>
-  <a class="ni" onclick="goFC('d1')" href="#" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D1 &bull; Operating Systems</a>
-  <a class="ni" onclick="goFC('d2')" href="#" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D2 &bull; Security</a>
-  <a class="ni" onclick="goFC('d3')" href="#" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D3 &bull; Troubleshooting</a>
-  <a class="ni" onclick="goFC('d4')" href="#" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D4 &bull; Ops</a>
+  <a class="ni" href="flashcards.html?domain=d1" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D1 &bull; Operating Systems</a>
+  <a class="ni" href="flashcards.html?domain=d2" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D2 &bull; Security</a>
+  <a class="ni" href="flashcards.html?domain=d3" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D3 &bull; Troubleshooting</a>
+  <a class="ni" href="flashcards.html?domain=d4" style="font-size:12px;padding:5px 1.25rem 5px 2.5rem;color:var(--tx3);">D4 &bull; Ops</a>
   <div class="sb-prog">
     <div class="sb-prog-lbl">Overall accuracy</div>
     <div class="sb-pbar"><div class="sb-pfill" id="sb-fill" style="width:0%"></div></div>
@@ -40,10 +39,7 @@
   </div>
 </aside>
 
-<!-- MAIN -->
 <main class="main">
-
-<!-- HOME -->
 <div class="pg on" id="pg-home">
   <div class="ph">
     <div class="pt"><span class="pfx mn">$</span>CompTIA A+ Core 2 &mdash; 220-1202 V15</div>
@@ -73,127 +69,9 @@
     <div class="drow"><div class="dnum">D4</div><div class="dinfo"><div class="dtitle">Operational Procedures</div></div><div class="ebar"><div class="efill" style="width:21%"></div></div><div class="dwt">21%</div></div>
   </div>
 </div>
-
-<!-- FLASHCARDS -->
-<div class="pg" id="pg-fc">
-  <div class="ph"><div class="pt"><span class="pfx mn">&#9672;</span>Flashcards</div><div class="ps">Space=flip &bull; Arrow keys=navigate &bull; 1=correct &bull; 0=wrong</div></div>
-  <div class="fb-wrap" id="fc-filters"></div>
-  <div class="fc-top"><span class="fc-ctr mn" id="fc-ctr">1/80</span><span class="tag tag-d1" id="fc-tag">D1</span></div>
-  <div class="fc-bar-wrap"><div class="fc-bar" id="fc-bar" style="width:0%"></div></div>
-  <div class="fc-wrap" onclick="flipCard()">
-    <div class="fc-inner" id="fc-inner">
-      <div class="fc-face fc-front"><div class="fc-dtag" id="fc-dt">OPERATING SYSTEMS</div><div class="fc-q" id="fc-q">Loading...</div><div class="fc-hint mn">[click to flip]</div></div>
-      <div class="fc-face fc-back"><div class="fc-dtag" id="fc-dt2">ANSWER</div><div class="fc-a" id="fc-a"></div><div class="fc-hint mn">[click to flip back]</div></div>
-    </div>
-  </div>
-  <div class="btn-row">
-    <button class="btn btn-gh" onclick="fcPrev()">&#8592; prev</button>
-    <button class="btn btn-rd" onclick="mark(false)">&#10005; wrong</button>
-    <button class="btn btn-gn" onclick="mark(true)">&#10003; correct</button>
-    <button class="btn btn-gh" onclick="fcNext()">next &#8594;</button>
-  </div>
-  <div style="text-align:center;margin-top:.7rem;"><button class="btn btn-gh" onclick="shuffleFC()" style="font-size:12px;">&#8644; shuffle</button></div>
-</div>
-
-<!-- QUIZ -->
-<div class="pg" id="pg-qz">
-  <div class="ph"><div class="pt"><span class="pfx mn">&#9675;</span>Quiz Mode</div><div class="ps">Scenario-based &bull; CompTIA exam style &bull; shuffled each attempt</div></div>
-  <div class="fb-wrap" id="qz-filters"></div>
-  <div id="qz-area"></div>
-</div>
-
-<!-- REFERENCE -->
-<div class="pg" id="pg-ref">
-  <div class="ph"><div class="pt"><span class="pfx mn">&#8801;</span>Reference</div><div class="ps">Everything you need to memorise &mdash; by domain</div></div>
-  <div class="fb-wrap" id="ref-filters"></div>
-  <div class="ref-grid" id="ref-area"></div>
-</div>
-
-<!-- CLI -->
-<div class="pg" id="pg-cli">
-  <div class="ph"><div class="pt"><span class="pfx mn">&gt;_</span>CLI Commands</div><div class="ps">Obj 1.2 Windows CMD navigation + tools &bull; Obj 1.11 Linux &bull; 220-1202 V15 only</div></div>
-  <div class="cli-tb">
-    <input class="cli-srch" id="cli-s" type="text" placeholder="Search command, syntax, description..." oninput="filterCLI()">
-    <button class="fb on" onclick="setCC('all',this)">All</button>
-    <button class="fb" onclick="setCC('nav',this)">Navigation</button>
-    <button class="fb" onclick="setCC('net',this)">Networking</button>
-    <button class="fb" onclick="setCC('disk',this)">Disk</button>
-    <button class="fb" onclick="setCC('sys',this)">System</button>
-    <button class="fb" onclick="setCC('linux',this)">Linux</button>
-    <span class="cli-cnt" id="cli-cnt"></span>
-  </div>
-  <div class="cli-wrap"><table class="ctbl" id="ctbl"><thead><tr><th>Command</th><th>Shell</th><th>Syntax / Example</th><th>What it does</th><th>Note</th></tr></thead><tbody id="ctbody"></tbody></table></div>
-</div>
-
-<!-- MALWARE -->
-<div class="pg" id="pg-mal">
-  <div class="ph"><div class="pt"><span class="pfx mn">&#9763;</span>Malware Removal</div><div class="ps">Official CompTIA best-practice procedure &bull; 220-1202 objective 3.3</div></div>
-  <div id="mal-area"></div>
-</div>
-
-<!-- PORTS DRILL -->
-<div class="pg" id="pg-ports">
-  <div class="ph"><div class="pt"><span class="pfx mn">#</span>Ports Drill</div><div class="ps">Tap the card to reveal &bull; trains port-number muscle memory</div></div>
-  <div style="display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center;">
-    <button class="btn btn-ac" onclick="startDrill()">Start Drill</button>
-    <button class="btn btn-gh" onclick="shuffleDrill()">&#8644; Shuffle</button>
-    <span id="drill-score" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--tx2);"></span>
-  </div>
-  <div class="port-card" id="port-card" onclick="togglePort()">
-    <div class="port-service" id="p-svc">Click Start Drill</div>
-    <div class="port-proto" id="p-proto"></div>
-    <div id="p-ans" style="display:none;">
-      <div class="port-num" id="p-num"></div>
-      <div class="port-note" id="p-note"></div>
-    </div>
-    <div style="font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-top:1.25rem;" id="p-hint"></div>
-  </div>
-  <div style="margin-top:.9rem;display:flex;gap:8px;justify-content:center;">
-    <button class="btn btn-rd" onclick="dWrong()">&#10005; Wrong</button>
-    <button class="btn btn-gn" onclick="dRight()">&#10003; Got it</button>
-  </div>
-  <div style="margin-top:1.5rem;">
-    <div class="sec-h">All Ports Reference</div>
-    <div class="cli-wrap"><table class="ctbl"><thead><tr><th style="width:90px;">Port</th><th style="width:80px;">Protocol</th><th>Service</th><th>Notes</th></tr></thead><tbody id="ports-ref"></tbody></table></div>
-  </div>
-</div>
-
-<!-- CHEAT SHEET -->
-<div class="pg" id="pg-cs">
-  <div class="ph"><div class="pt"><span class="pfx mn">&#9733;</span>Cheat Sheet</div><div class="ps">Everything exam-critical on one page</div></div>
-  <div id="cs-area"></div>
-</div>
-
-<!-- PROGRESS -->
-<div class="pg" id="pg-prog">
-  <div class="ph"><div class="pt"><span class="pfx mn">&#9678;</span>Progress</div><div class="ps">Per-domain accuracy &bull; green &ge;80% &bull; amber &ge;60% &bull; red &lt;60%</div></div>
-  <div class="sg" style="margin-bottom:1.1rem;">
-    <div class="sc"><div class="sn ac" id="pg-tot">0</div><div class="sl">Cards Reviewed</div></div>
-    <div class="sc"><div class="sn gn" id="pg-pct">&mdash;</div><div class="sl">Accuracy</div></div>
-    <div class="sc"><div class="sn am" id="pg-qsc">&mdash;</div><div class="sl">Quiz Score</div></div>
-    <div class="sc"><div class="sn" id="pg-str">0</div><div class="sl">Streak</div></div>
-  </div>
-  <div class="sec-h">By Domain</div>
-  <div id="pg-doms"></div>
-  <div style="margin-top:1.1rem;"><button class="btn btn-rd" onclick="resetAll()" style="font-size:12px;">Reset all progress</button></div>
-</div>
-
-<!-- DEEP DIVE -->
-<div class="pg" id="pg-deep">
-  <div class="ph">
-    <div class="pt"><span class="pfx mn">&#9635;</span>Objectives Deep Dive</div>
-    <div class="ps">Full hardware specs &bull; every feature matrix &bull; all edge cases &bull; most-tested objectives explained in depth</div>
-  </div>
-  <div style="margin-bottom:.9rem;">
-    <input class="deep-srch" id="deep-s" type="text" placeholder="Search objectives, topics, specs, commands..." oninput="deepQ=this.value;renderDeepDive()">
-  </div>
-  <div class="fb-wrap" id="deep-filters"></div>
-  <div id="deep-area"></div>
-</div>
-
 </main>
 </div>
-
 <script src="script.js"></script>
+<script>updateSB();initNav();updateHome();</script>
 </body>
 </html>
